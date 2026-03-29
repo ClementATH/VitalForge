@@ -27,7 +27,7 @@ export default function ToastContainer() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-              className={`glass-card-elevated p-3 flex items-center gap-3 pointer-events-auto ${border} cursor-pointer`}
+              className={`crystal-card-elevated p-3 flex items-center gap-3 pointer-events-auto ${border} cursor-pointer`}
               onClick={() => removeToast(toast.id)}
             >
               <div className={`w-8 h-8 rounded-lg ${bg} flex items-center justify-center shrink-0`}>

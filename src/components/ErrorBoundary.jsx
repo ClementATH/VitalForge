@@ -12,7 +12,7 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="flex items-center justify-center p-6">
-          <div className="glass-card p-6 text-center max-w-sm w-full">
+          <div className="crystal-card p-6 text-center max-w-sm w-full">
             <div className="w-14 h-14 rounded-2xl bg-vf-warn/10 flex items-center justify-center mx-auto mb-3">
               <AlertTriangle size={28} className="text-vf-warn" />
             </div>

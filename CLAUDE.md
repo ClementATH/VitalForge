@@ -42,7 +42,7 @@ src/
 - **Card**: #111119 (elevated surface)
 - **Accent**: #00E5A0 (green glow)
 - **All colors** defined in tailwind.config.js under `theme.extend.colors.vf`
-- **Glass cards**: Use `.glass-card` class (backdrop-blur + border)
+- **Glass cards**: Use `.crystal-card` class (backdrop-blur + border)
 - **Tap feedback**: Use `.tap-bounce` class on interactive elements
 - **Animations**: `.animate-fade-in`, `.animate-slide-up`
 
@@ -115,7 +115,7 @@ Open that URL on your phone browser. The app is mobile-first and designed for 39
 
 ## Key Patterns
 - All screens scroll independently inside `<main>` with bottom padding for nav
-- Use `glass-card` for card containers
+- Use `crystal-card` for card containers
 - Use `tap-bounce` on buttons for haptic-style feedback
 - Keep fonts: display headings use `font-display font-bold/black`, body uses default (DM Sans)
 - Progress data uses `font-mono` for alignment
@@ -141,3 +141,15 @@ Open that URL on your phone browser. The app is mobile-first and designed for 39
 - Every screen needs `<div className="h-24" />` at bottom for nav clearance
 - Test on phone via network URL after every major change
 - Animations should be subtle and fast (200-400ms)
+
+
+## Recent Major Build Pass
+- Overhauled Design System to Crystal Dark (Outfit font, layered surface colors).
+- Program Library with Gymverse-style program cards.
+- Active Workout Player with completed sets, dynamic rest timer, PR tracking.
+- Today Screen refactored to Bento Grid.
+- Nutrition Screen features Recharts pie charts, flat progress bars.
+- Habits Screen includes 7-day heatmaps and AI Chat.
+- Social Screen added with messages UI.
+- Upgraded BottomNav with sliding tab indicator and Lucide React icons.
+- Upgraded Zustand data layer to persist state completely.

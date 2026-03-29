@@ -1,6 +1,8 @@
-// Exercise database - maps to free-exercise-db on GitHub for production images
-// GitHub: https://github.com/yuhonas/free-exercise-db
-// 90+ exercises covering 11 muscle groups with comprehensive programming
+// ─────────────────────────────────────────────────────────────────────────────
+// VitalForge — Exercise Database & Workout Programs
+// 59 exercises across 11 muscle groups, 16 programs across 6 goals
+// imageId values map to https://github.com/yuhonas/free-exercise-db folders
+// ─────────────────────────────────────────────────────────────────────────────
 
 export const muscleGroups = [
   'Chest', 'Back', 'Shoulders', 'Biceps', 'Triceps',
@@ -8,10 +10,7 @@ export const muscleGroups = [
 ]
 
 export const exercises = [
-
-  // ============================================================
-  // CHEST (10 exercises)
-  // ============================================================
+  // ── Chest (8) ──────────────────────────────────────────────────────────────
   {
     id: 'bench_press',
     name: 'Barbell Bench Press',
@@ -20,7 +19,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Barbell_Bench_Press_-_Medium_Grip',
-    tips: ['Retract shoulder blades and arch upper back', 'Feet flat on floor, drive through legs', 'Bar path: slight diagonal from chest to lockout'],
+    tips: [
+      'Retract shoulder blades and arch upper back',
+      'Plant feet firmly on the floor for leg drive',
+      'Lower the bar to mid-chest and press in a slight arc'
+    ]
   },
   {
     id: 'incline_bench',
@@ -30,7 +33,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Barbell_Incline_Bench_Press_-_Medium_Grip',
-    tips: ['Set bench to 30-45 degrees', 'Touch upper chest just below clavicle', 'Keep wrists stacked over elbows'],
+    tips: [
+      'Set bench to 30-45 degrees for upper chest emphasis',
+      'Grip slightly wider than shoulder width',
+      'Lower bar to upper chest just below the collarbone'
+    ]
   },
   {
     id: 'decline_bench',
@@ -40,7 +47,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Decline_Barbell_Bench_Press',
-    tips: ['15-30 degree decline angle', 'Touch lower chest / sternum area', 'Keep shoulder blades pinched throughout'],
+    tips: [
+      'Set bench to 15-30 degree decline angle',
+      'Lock feet under the pads for stability',
+      'Lower bar to lower chest and press straight up'
+    ]
   },
   {
     id: 'incline_db',
@@ -49,8 +60,12 @@ export const exercises = [
     secondary: ['Shoulders', 'Triceps'],
     type: 'compound',
     equipment: 'dumbbell',
-    imageId: 'Dumbbell_Incline_Bench_Press',
-    tips: ['30-45 degree angle targets upper chest', 'Touch outer chest at bottom', 'Control the negative for 2-3 seconds'],
+    imageId: 'Incline_Dumbbell_Bench_Press',
+    tips: [
+      '30-45 degree angle targets upper chest',
+      'Press dumbbells up and slightly inward',
+      'Control the eccentric for a deep stretch at the bottom'
+    ]
   },
   {
     id: 'flat_db_press',
@@ -60,7 +75,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'dumbbell',
     imageId: 'Dumbbell_Bench_Press',
-    tips: ['Dumbbells at chest level, palms forward', 'Press up and slightly inward', 'Greater ROM than barbell version'],
+    tips: [
+      'Dumbbells at chest level, palms forward',
+      'Press up and squeeze at the top',
+      'Greater range of motion than barbell bench'
+    ]
   },
   {
     id: 'cable_fly',
@@ -70,7 +89,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'cable',
     imageId: 'Cable_Crossover',
-    tips: ['Slight bend in elbows throughout', 'Squeeze hard at peak contraction', 'Slow 3-second eccentric'],
+    tips: [
+      'Slight bend in elbows throughout the movement',
+      'Bring hands together at chest height',
+      'Squeeze the chest hard at peak contraction'
+    ]
   },
   {
     id: 'machine_fly',
@@ -80,7 +103,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'machine',
     imageId: 'Butterfly',
-    tips: ['Adjust seat so handles are at chest height', 'Focus on squeezing pecs together', 'Do not let weight stack touch between reps'],
+    tips: [
+      'Adjust seat so handles are at chest height',
+      'Keep a slight bend in elbows throughout',
+      'Focus on squeezing pecs together, not pushing with arms'
+    ]
   },
   {
     id: 'pushups',
@@ -90,32 +117,14 @@ export const exercises = [
     type: 'compound',
     equipment: 'bodyweight',
     imageId: 'Pushups',
-    tips: ['Hands slightly wider than shoulder width', 'Body in straight line from head to heels', 'Touch chest to floor each rep'],
-  },
-  {
-    id: 'dips',
-    name: 'Weighted Dips',
-    muscle: 'Chest',
-    secondary: ['Triceps', 'Shoulders'],
-    type: 'compound',
-    equipment: 'bodyweight',
-    imageId: 'Dips_-_Chest_Version',
-    tips: ['Lean forward 15-30 degrees for chest emphasis', 'Lower until upper arms are parallel to floor', 'Full lockout at top'],
-  },
-  {
-    id: 'incline_db_fly',
-    name: 'Incline Dumbbell Fly',
-    muscle: 'Chest',
-    secondary: ['Shoulders'],
-    type: 'isolation',
-    equipment: 'dumbbell',
-    imageId: 'Incline_Dumbbell_Flyes',
-    tips: ['30 degree incline for upper chest focus', 'Arms slightly bent, arc the dumbbells wide', 'Feel the stretch at bottom, squeeze at top'],
+    tips: [
+      'Hands slightly wider than shoulder width',
+      'Keep body in a straight line from head to heels',
+      'Lower chest to just above the floor'
+    ]
   },
 
-  // ============================================================
-  // BACK (12 exercises)
-  // ============================================================
+  // ── Back (8) ───────────────────────────────────────────────────────────────
   {
     id: 'deadlift',
     name: 'Barbell Deadlift',
@@ -124,7 +133,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Barbell_Deadlift',
-    tips: ['Hip hinge pattern: push hips back', 'Bar stays close to shins and thighs', 'Brace core hard before every rep'],
+    tips: [
+      'Hip hinge pattern: push hips back, not down',
+      'Bar stays in contact with your shins and thighs',
+      'Brace core hard before each rep'
+    ]
   },
   {
     id: 'pullups',
@@ -134,7 +147,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'bodyweight',
     imageId: 'Pullups',
-    tips: ['Start from full dead hang', 'Chin clears the bar at top', 'Initiate by engaging lats, not arms'],
+    tips: [
+      'Start from full dead hang with arms extended',
+      'Drive elbows down and back to pull chin over bar',
+      'Control the descent — no dropping'
+    ]
   },
   {
     id: 'chinups',
@@ -144,7 +161,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'bodyweight',
     imageId: 'Chin-Up',
-    tips: ['Supinated (underhand) grip, shoulder width', 'Great for bicep and lat development', 'Full ROM from dead hang to chin over bar'],
+    tips: [
+      'Supinated (underhand) grip, shoulder width apart',
+      'Great for bicep activation alongside back',
+      'Pull until chin clears the bar'
+    ]
   },
   {
     id: 'barbell_row',
@@ -154,7 +175,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Bent_Over_Barbell_Row',
-    tips: ['Torso at 45-degree angle or lower', 'Pull bar to lower chest / upper abdomen', 'Squeeze shoulder blades at top'],
+    tips: [
+      'Torso at 45-degree angle or lower',
+      'Pull the bar to your lower rib cage',
+      'Squeeze shoulder blades at the top'
+    ]
   },
   {
     id: 'tbar_row',
@@ -164,7 +189,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Lying_T-Bar_Row',
-    tips: ['Straddle the bar or use a landmine attachment', 'Pull to chest, keep torso stable', 'Great for building mid-back thickness'],
+    tips: [
+      'Straddle the bar or use a landmine attachment',
+      'Keep your chest up and back flat',
+      'Pull toward your upper abdomen'
+    ]
   },
   {
     id: 'cable_row',
@@ -174,7 +203,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'cable',
     imageId: 'Seated_Cable_Rows',
-    tips: ['Sit tall with chest up', 'Pull handle to navel', 'Full stretch forward, full squeeze back'],
+    tips: [
+      'Sit tall with chest up, slight knee bend',
+      'Pull the handle to your lower sternum',
+      'Avoid excessive torso lean during the pull'
+    ]
   },
   {
     id: 'lat_pulldown',
@@ -184,7 +217,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'cable',
     imageId: 'Wide-Grip_Lat_Pulldown',
-    tips: ['Slight lean back, 10-15 degrees', 'Pull bar to upper chest', 'Wide grip emphasizes lats'],
+    tips: [
+      'Slight lean back, 10-15 degrees maximum',
+      'Pull the bar to your upper chest, not behind neck',
+      'Focus on driving elbows down to engage lats'
+    ]
   },
   {
     id: 'single_arm_db_row',
@@ -194,62 +231,14 @@ export const exercises = [
     type: 'compound',
     equipment: 'dumbbell',
     imageId: 'One-Arm_Dumbbell_Row',
-    tips: ['Brace opposite hand and knee on bench', 'Pull dumbbell to hip, not shoulder', 'Allow slight torso rotation for full ROM'],
-  },
-  {
-    id: 'face_pull',
-    name: 'Face Pull',
-    muscle: 'Shoulders',
-    secondary: ['Back'],
-    type: 'isolation',
-    equipment: 'cable',
-    imageId: 'Face_Pull',
-    tips: ['Set cable at upper chest / face height', 'Pull rope to face, externally rotate at end', 'Squeeze rear delts and hold 1 second'],
-  },
-  {
-    id: 'cable_pullover',
-    name: 'Cable Pullover',
-    muscle: 'Back',
-    secondary: ['Chest'],
-    type: 'isolation',
-    equipment: 'cable',
-    imageId: 'Straight-Arm_Pulldown',
-    tips: ['Stand facing high pulley with straight arms', 'Pull bar in arc to thighs', 'Feel the lat stretch at the top'],
-  },
-  {
-    id: 'rack_pull',
-    name: 'Rack Pulls',
-    muscle: 'Back',
-    secondary: ['Glutes', 'Hamstrings', 'Forearms'],
-    type: 'compound',
-    equipment: 'barbell',
-    imageId: 'Rack_Pulls',
-    tips: ['Set pins at knee height or just below', 'Overload the lockout portion of deadlift', 'Great for upper back and trap development'],
-  },
-  {
-    id: 'close_grip_pulldown',
-    name: 'Close-Grip Lat Pulldown',
-    muscle: 'Back',
-    secondary: ['Biceps'],
-    type: 'compound',
-    equipment: 'cable',
-    imageId: 'Close-Grip_Front_Lat_Pulldown',
-    tips: ['Use V-bar or close neutral grip handle', 'Pull to upper chest with elbows tight', 'Emphasizes lower lats'],
-  },
-  {
-    id: 'pendlay_row',
-    name: 'Pendlay Row',
-    muscle: 'Back',
-    secondary: ['Biceps', 'Core'],
-    type: 'compound',
-    equipment: 'barbell',
-    imageId: 'Bent_Over_Barbell_Row',
-    tips: ['Torso parallel to the floor, bar starts on ground', 'Explosive pull to lower chest each rep', 'Reset bar on floor between reps, no bouncing'],
+    tips: [
+      'Brace opposite hand and knee on bench',
+      'Pull dumbbell to your hip, not your chest',
+      'Keep torso parallel to the ground'
+    ]
   },
 
-  // ============================================================
-  // SHOULDERS (9 exercises)
-  // ============================================================
+  // ── Shoulders (7) ──────────────────────────────────────────────────────────
   {
     id: 'ohp',
     name: 'Overhead Press',
@@ -258,7 +247,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Standing_Military_Press',
-    tips: ['Brace core and squeeze glutes', 'Press bar slightly back over midfoot', 'Full lockout with biceps by ears'],
+    tips: [
+      'Brace core and squeeze glutes for stability',
+      'Press the bar in a slight arc around your face',
+      'Lock out fully overhead with bar over mid-foot'
+    ]
   },
   {
     id: 'db_shoulder_press',
@@ -268,7 +261,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'dumbbell',
     imageId: 'Dumbbell_Shoulder_Press',
-    tips: ['Seated or standing, both effective', 'Start with dumbbells at ear level', 'Press up and slightly inward'],
+    tips: [
+      'Seated or standing, both are effective',
+      'Start with dumbbells at ear level',
+      'Press straight up and bring dumbbells together at top'
+    ]
   },
   {
     id: 'arnold_press',
@@ -278,7 +275,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'dumbbell',
     imageId: 'Arnold_Dumbbell_Press',
-    tips: ['Start with palms facing you at chin height', 'Rotate palms forward as you press up', 'Smooth rotation hits all three delt heads'],
+    tips: [
+      'Start with palms facing you at chin height',
+      'Rotate palms outward as you press up',
+      'Hits all three delt heads through rotation'
+    ]
   },
   {
     id: 'lateral_raise',
@@ -288,17 +289,25 @@ export const exercises = [
     type: 'isolation',
     equipment: 'dumbbell',
     imageId: 'Side_Lateral_Raise',
-    tips: ['Slight bend in elbows, maintain throughout', 'Raise to shoulder height, no higher', 'Control the weight down, no swinging'],
+    tips: [
+      'Slight bend in elbows, maintain throughout',
+      'Raise to shoulder height, no higher',
+      'Lead with your elbows, not your hands'
+    ]
   },
   {
-    id: 'cable_lateral_raise',
-    name: 'Cable Lateral Raise',
+    id: 'face_pull',
+    name: 'Face Pull',
     muscle: 'Shoulders',
-    secondary: [],
+    secondary: ['Back'],
     type: 'isolation',
     equipment: 'cable',
-    imageId: 'Cable_Lateral_Raise',
-    tips: ['Low pulley, stand sideways to cable', 'Constant tension throughout full ROM', 'Slight lean away for better stretch'],
+    imageId: 'Face_Pull',
+    tips: [
+      'Set cable at upper chest or face height',
+      'Pull rope to either side of your face',
+      'Externally rotate at the end — thumbs back'
+    ]
   },
   {
     id: 'front_raise',
@@ -308,7 +317,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'dumbbell',
     imageId: 'Front_Dumbbell_Raise',
-    tips: ['Raise to eye level with slight bend in elbow', 'Alternate arms or both simultaneously', 'Control the negative, do not swing'],
+    tips: [
+      'Raise to eye level with slight bend in elbow',
+      'Alternate arms or raise both simultaneously',
+      'Control the weight down — no swinging'
+    ]
   },
   {
     id: 'rear_delt_fly',
@@ -318,32 +331,14 @@ export const exercises = [
     type: 'isolation',
     equipment: 'dumbbell',
     imageId: 'Seated_Bent-Over_Rear_Delt_Raise',
-    tips: ['Bend over or use incline bench face down', 'Raise dumbbells out to sides', 'Squeeze rear delts at the top'],
-  },
-  {
-    id: 'upright_row',
-    name: 'Upright Row',
-    muscle: 'Shoulders',
-    secondary: ['Biceps'],
-    type: 'compound',
-    equipment: 'barbell',
-    imageId: 'Upright_Barbell_Row',
-    tips: ['Wide grip reduces shoulder impingement risk', 'Pull to upper chest level', 'Lead with elbows, keep bar close to body'],
-  },
-  {
-    id: 'reverse_pec_deck',
-    name: 'Reverse Pec Deck',
-    muscle: 'Shoulders',
-    secondary: ['Back'],
-    type: 'isolation',
-    equipment: 'machine',
-    imageId: 'Reverse_Machine_Flyes',
-    tips: ['Sit facing the pad, handles at shoulder height', 'Open arms wide, squeeze rear delts', 'Slow 2-second hold at peak contraction'],
+    tips: [
+      'Bend over or use an incline bench face down',
+      'Raise dumbbells out to the sides',
+      'Squeeze shoulder blades together at the top'
+    ]
   },
 
-  // ============================================================
-  // BICEPS (7 exercises)
-  // ============================================================
+  // ── Biceps (5) ─────────────────────────────────────────────────────────────
   {
     id: 'barbell_curl',
     name: 'Barbell Curl',
@@ -352,7 +347,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'barbell',
     imageId: 'Barbell_Curl',
-    tips: ['Pin elbows to your sides', 'Full range of motion top and bottom', 'Slow 3-second negative for growth'],
+    tips: [
+      'Pin elbows to your sides throughout',
+      'Squeeze biceps hard at the top',
+      'Lower under control — no dropping the weight'
+    ]
   },
   {
     id: 'hammer_curl',
@@ -362,7 +361,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'dumbbell',
     imageId: 'Hammer_Curls',
-    tips: ['Neutral (palms facing in) grip', 'No swinging or body english', 'Targets brachialis and brachioradialis'],
+    tips: [
+      'Neutral (palms facing in) grip throughout',
+      'Targets brachialis and brachioradialis',
+      'Keep upper arms stationary at your sides'
+    ]
   },
   {
     id: 'preacher_curl',
@@ -372,7 +375,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'barbell',
     imageId: 'Preacher_Curl_-_EZ_Bar',
-    tips: ['Armpit snug against top of pad', 'EZ bar reduces wrist strain', 'Do not fully extend at bottom to protect elbows'],
+    tips: [
+      'Armpit snug against top of pad',
+      'Do not fully extend at bottom to protect elbows',
+      'Use EZ bar or straight bar'
+    ]
   },
   {
     id: 'incline_db_curl',
@@ -381,8 +388,12 @@ export const exercises = [
     secondary: [],
     type: 'isolation',
     equipment: 'dumbbell',
-    imageId: 'Incline_Dumbbell_Curl',
-    tips: ['Set bench to 45-60 degrees', 'Arms hang straight down, deep stretch at bottom', 'Curl up without moving upper arm'],
+    imageId: 'Alternate_Incline_Dumbbell_Curl',
+    tips: [
+      'Set bench to 45-60 degrees',
+      'Arms hang straight down at the start',
+      'The incline provides a longer stretch on the bicep'
+    ]
   },
   {
     id: 'concentration_curl',
@@ -392,32 +403,14 @@ export const exercises = [
     type: 'isolation',
     equipment: 'dumbbell',
     imageId: 'Concentration_Curls',
-    tips: ['Brace elbow against inner thigh', 'Isolates the bicep peak', 'Squeeze hard at top, slow negative'],
-  },
-  {
-    id: 'cable_curl',
-    name: 'Cable Curl',
-    muscle: 'Biceps',
-    secondary: ['Forearms'],
-    type: 'isolation',
-    equipment: 'cable',
-    imageId: 'Cable_Curl',
-    tips: ['Constant tension from cable resistance', 'Use straight bar or EZ attachment', 'Pin elbows, curl to full contraction'],
-  },
-  {
-    id: 'ez_bar_curl',
-    name: 'EZ Bar Curl',
-    muscle: 'Biceps',
-    secondary: ['Forearms'],
-    type: 'isolation',
-    equipment: 'barbell',
-    imageId: 'EZ-Bar_Curl',
-    tips: ['Angled grip is easier on the wrists', 'Shoulder-width grip on the inner camber', 'Keep elbows pinned and control the weight'],
+    tips: [
+      'Brace elbow against inner thigh',
+      'Curl the weight up and rotate pinky toward ceiling',
+      'Eliminates momentum for strict bicep isolation'
+    ]
   },
 
-  // ============================================================
-  // TRICEPS (7 exercises)
-  // ============================================================
+  // ── Triceps (5) ────────────────────────────────────────────────────────────
   {
     id: 'tricep_pushdown',
     name: 'Tricep Pushdown',
@@ -426,7 +419,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'cable',
     imageId: 'Triceps_Pushdown',
-    tips: ['Elbows pinned at your sides', 'Full extension at bottom, squeeze', 'Use rope, V-bar, or straight bar'],
+    tips: [
+      'Elbows pinned at your sides throughout',
+      'Push the bar or rope down until arms are fully extended',
+      'Use a straight bar, V-bar, or rope attachment'
+    ]
   },
   {
     id: 'skull_crusher',
@@ -436,7 +433,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'barbell',
     imageId: 'Lying_Triceps_Press',
-    tips: ['Lower bar to forehead or just behind head', 'Keep elbows pointing at ceiling', 'EZ bar preferred to reduce wrist stress'],
+    tips: [
+      'Lower bar to forehead or just behind head',
+      'Keep upper arms vertical and stationary',
+      'Use an EZ bar to reduce wrist strain'
+    ]
   },
   {
     id: 'overhead_tricep_ext',
@@ -445,8 +446,12 @@ export const exercises = [
     secondary: [],
     type: 'isolation',
     equipment: 'cable',
-    imageId: 'Tricep_Overhead_Extension_with_Rope',
-    tips: ['Face away from cable, rope behind head', 'Extend arms overhead fully', 'Targets the long head of the triceps'],
+    imageId: 'Cable_Rope_Overhead_Triceps_Extension',
+    tips: [
+      'Face away from cable, rope behind head',
+      'Extend arms fully overhead and squeeze',
+      'Great stretch on the long head of the tricep'
+    ]
   },
   {
     id: 'close_grip_bench',
@@ -456,7 +461,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Close-Grip_Barbell_Bench_Press',
-    tips: ['Hands shoulder width or slightly narrower', 'Elbows stay close to the body', 'Touch lower chest, press to lockout'],
+    tips: [
+      'Hands shoulder width or slightly narrower',
+      'Keep elbows tucked close to your body',
+      'Lower bar to lower chest and press up'
+    ]
   },
   {
     id: 'tricep_dips',
@@ -466,32 +475,14 @@ export const exercises = [
     type: 'compound',
     equipment: 'bodyweight',
     imageId: 'Dips_-_Triceps_Version',
-    tips: ['Stay upright to emphasize triceps', 'Lower until elbows are at 90 degrees', 'Lock out fully at the top'],
-  },
-  {
-    id: 'tricep_kickback',
-    name: 'Tricep Kickback',
-    muscle: 'Triceps',
-    secondary: [],
-    type: 'isolation',
-    equipment: 'dumbbell',
-    imageId: 'Tricep_Dumbbell_Kickback',
-    tips: ['Bend over, upper arm parallel to floor', 'Extend forearm back fully', 'Squeeze at peak, slow return'],
-  },
-  {
-    id: 'diamond_pushup',
-    name: 'Diamond Push-ups',
-    muscle: 'Triceps',
-    secondary: ['Chest', 'Shoulders'],
-    type: 'compound',
-    equipment: 'bodyweight',
-    imageId: 'Diamond_Push-ups',
-    tips: ['Hands together forming a diamond shape', 'Elbows track close to body', 'Great bodyweight tricep builder'],
+    tips: [
+      'Stay upright to emphasize triceps over chest',
+      'Lower until upper arms are parallel to ground',
+      'Lock out fully at the top'
+    ]
   },
 
-  // ============================================================
-  // QUADS (8 exercises)
-  // ============================================================
+  // ── Quads (7) ──────────────────────────────────────────────────────────────
   {
     id: 'squat',
     name: 'Barbell Back Squat',
@@ -500,7 +491,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Barbell_Squat',
-    tips: ['Break at hips and knees simultaneously', 'Knees track over toes, do not cave in', 'Descend below parallel for full ROM'],
+    tips: [
+      'Break at hips and knees simultaneously',
+      'Descend until thighs are at least parallel',
+      'Drive through mid-foot, keeping chest up'
+    ]
   },
   {
     id: 'front_squat',
@@ -510,7 +505,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Front_Barbell_Squat',
-    tips: ['Bar rests on front delts in rack position', 'Elbows high, upper back tight', 'More upright torso than back squat'],
+    tips: [
+      'Bar rests on front delts in rack position',
+      'Keep elbows high to prevent bar from rolling',
+      'More quad dominant than back squat'
+    ]
   },
   {
     id: 'leg_press',
@@ -520,7 +519,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'machine',
     imageId: 'Leg_Press',
-    tips: ['Feet shoulder width on platform', 'Lower to 90-degree knee angle or deeper', 'Do not lock out knees at top'],
+    tips: [
+      'Feet shoulder width on the platform',
+      'Lower until knees reach about 90 degrees',
+      'Do not let your lower back round off the pad'
+    ]
   },
   {
     id: 'leg_extension',
@@ -530,7 +533,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'machine',
     imageId: 'Leg_Extensions',
-    tips: ['Adjust pad to sit on lower shin/ankle', 'Extend fully and squeeze quads at top', 'Slow 3-second negative'],
+    tips: [
+      'Adjust pad to sit on lower shin/ankle',
+      'Extend legs fully and squeeze the quads',
+      'Control the weight on the way down'
+    ]
   },
   {
     id: 'bulgarian_split_squat',
@@ -540,7 +547,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'dumbbell',
     imageId: 'Dumbbell_Single_Leg_Split_Squat',
-    tips: ['Rear foot elevated on bench', 'Front knee tracks over toes', 'Keep torso upright throughout'],
+    tips: [
+      'Rear foot elevated on a bench behind you',
+      'Keep torso upright and front knee over toes',
+      'Lower until front thigh is parallel to floor'
+    ]
   },
   {
     id: 'hack_squat',
@@ -549,8 +560,12 @@ export const exercises = [
     secondary: ['Glutes'],
     type: 'compound',
     equipment: 'machine',
-    imageId: 'Hack_Squat',
-    tips: ['Shoulders under pads, back flat on pad', 'Feet lower on platform for more quad emphasis', 'Full depth for maximum activation'],
+    imageId: 'Barbell_Hack_Squat',
+    tips: [
+      'Shoulders under pads, back flat against pad',
+      'Feet slightly forward on the platform',
+      'Great for isolating quads with less spinal load'
+    ]
   },
   {
     id: 'goblet_squat',
@@ -560,22 +575,14 @@ export const exercises = [
     type: 'compound',
     equipment: 'dumbbell',
     imageId: 'Goblet_Squat',
-    tips: ['Hold dumbbell at chest like a goblet', 'Elbows between knees at bottom', 'Great for learning squat mechanics'],
-  },
-  {
-    id: 'lunges',
-    name: 'Walking Lunges',
-    muscle: 'Quads',
-    secondary: ['Glutes', 'Hamstrings'],
-    type: 'compound',
-    equipment: 'dumbbell',
-    imageId: 'Dumbbell_Lunges',
-    tips: ['90-degree angle at both knees', 'Upright torso, core braced', 'Step through to the next rep'],
+    tips: [
+      'Hold dumbbell vertically at chest height',
+      'Elbows track inside your knees as you descend',
+      'Great for beginners learning squat mechanics'
+    ]
   },
 
-  // ============================================================
-  // HAMSTRINGS (6 exercises)
-  // ============================================================
+  // ── Hamstrings (5) ─────────────────────────────────────────────────────────
   {
     id: 'rdl',
     name: 'Romanian Deadlift',
@@ -584,7 +591,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Romanian_Deadlift',
-    tips: ['Slight knee bend, push hips far back', 'Bar slides down thighs and shins', 'Feel deep hamstring stretch at bottom'],
+    tips: [
+      'Slight knee bend, push hips far back',
+      'Bar slides down the front of your thighs',
+      'Feel a deep stretch in hamstrings before driving hips forward'
+    ]
   },
   {
     id: 'seated_leg_curl',
@@ -594,7 +605,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'machine',
     imageId: 'Seated_Leg_Curl',
-    tips: ['Adjust pad to sit above heel', 'Curl all the way down and squeeze', 'Slow eccentric for hamstring growth'],
+    tips: [
+      'Adjust pad to sit above your heels',
+      'Curl the weight under in a controlled arc',
+      'Squeeze hamstrings hard at full contraction'
+    ]
   },
   {
     id: 'leg_curl',
@@ -604,7 +619,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'machine',
     imageId: 'Lying_Leg_Curls',
-    tips: ['Lie face down, pad on lower calves', 'Curl heels toward glutes', 'Do not lift hips off the pad'],
+    tips: [
+      'Lie face down with pad on lower calves',
+      'Keep hips pressed against the bench',
+      'Curl until pad nearly touches your glutes'
+    ]
   },
   {
     id: 'stiff_leg_deadlift',
@@ -614,42 +633,28 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Stiff-Legged_Barbell_Deadlift',
-    tips: ['Legs straighter than RDL, minimal knee bend', 'Lower bar toward floor for deep stretch', 'Hinge at hips, back stays neutral'],
+    tips: [
+      'Legs straighter than RDL, minimal knee bend',
+      'Lower the bar toward the floor with a flat back',
+      'Feel a deeper hamstring stretch than Romanian DL'
+    ]
   },
   {
     id: 'good_morning',
-    name: 'Good Mornings',
+    name: 'Good Morning',
     muscle: 'Hamstrings',
     secondary: ['Glutes', 'Back', 'Core'],
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Good_Morning',
-    tips: ['Bar on upper back like a squat', 'Hinge forward with slight knee bend', 'Go to where you feel a strong hamstring stretch'],
-  },
-  {
-    id: 'db_rdl',
-    name: 'Dumbbell Romanian Deadlift',
-    muscle: 'Hamstrings',
-    secondary: ['Glutes', 'Back'],
-    type: 'compound',
-    equipment: 'dumbbell',
-    imageId: 'Dumbbell_Stiff-Legged_Deadlift',
-    tips: ['Dumbbells slide along front of thighs', 'Same hip hinge as barbell RDL', 'Great for unilateral balance work'],
-  },
-  {
-    id: 'nordic_curl',
-    name: 'Nordic Hamstring Curl',
-    muscle: 'Hamstrings',
-    secondary: ['Glutes'],
-    type: 'isolation',
-    equipment: 'bodyweight',
-    imageId: 'Nordic_Hamstring_Curl',
-    tips: ['Kneel with ankles secured, lower slowly under control', 'Use hands to catch yourself, push back up if needed', 'One of the best hamstring exercises for injury prevention'],
+    tips: [
+      'Bar on upper back like a squat, slight knee bend',
+      'Hinge forward until torso is near parallel to floor',
+      'Start light — this movement loads the posterior chain heavily'
+    ]
   },
 
-  // ============================================================
-  // GLUTES (5 exercises)
-  // ============================================================
+  // ── Glutes (4) ─────────────────────────────────────────────────────────────
   {
     id: 'hip_thrust',
     name: 'Barbell Hip Thrust',
@@ -658,7 +663,11 @@ export const exercises = [
     type: 'compound',
     equipment: 'barbell',
     imageId: 'Barbell_Hip_Thrust',
-    tips: ['Upper back on bench, bar over hips', 'Drive through heels, chin tucked', 'Full hip extension with glute squeeze at top'],
+    tips: [
+      'Upper back on bench, bar padded over hips',
+      'Drive through heels and squeeze glutes at the top',
+      'Chin tucked and ribs down at lockout'
+    ]
   },
   {
     id: 'cable_pull_through',
@@ -668,7 +677,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'cable',
     imageId: 'Cable_Pull_Through',
-    tips: ['Face away from low cable, rope between legs', 'Hip hinge back, then thrust hips forward', 'Squeeze glutes at the top'],
+    tips: [
+      'Face away from low cable, rope between legs',
+      'Hinge at the hips and push them back',
+      'Drive hips forward to standing and squeeze glutes'
+    ]
   },
   {
     id: 'glute_bridge',
@@ -677,33 +690,29 @@ export const exercises = [
     secondary: ['Hamstrings', 'Core'],
     type: 'isolation',
     equipment: 'bodyweight',
-    imageId: 'Glute_Bridge',
-    tips: ['Lie on back, feet flat, knees bent', 'Drive hips up until body is straight', 'Squeeze glutes hard at the top for 2 seconds'],
+    imageId: 'Barbell_Glute_Bridge',
+    tips: [
+      'Lie on back, feet flat, knees bent at 90 degrees',
+      'Drive hips up by squeezing glutes',
+      'Hold at the top for 1-2 seconds'
+    ]
   },
   {
-    id: 'cable_kickback',
-    name: 'Cable Glute Kickback',
+    id: 'sumo_deadlift',
+    name: 'Sumo Deadlift',
     muscle: 'Glutes',
-    secondary: ['Hamstrings'],
-    type: 'isolation',
-    equipment: 'cable',
-    imageId: 'Cable_Hip_Extension',
-    tips: ['Ankle strap on low cable', 'Kick leg straight back, squeeze glute', 'Keep core tight and do not arch lower back'],
-  },
-  {
-    id: 'step_up',
-    name: 'Dumbbell Step-Up',
-    muscle: 'Glutes',
-    secondary: ['Quads', 'Hamstrings'],
+    secondary: ['Quads', 'Hamstrings', 'Back', 'Core'],
     type: 'compound',
-    equipment: 'dumbbell',
-    imageId: 'Dumbbell_Step_Ups',
-    tips: ['Use a knee-height box or bench', 'Drive through the heel of the working leg', 'Do not push off with the trailing foot'],
+    equipment: 'barbell',
+    imageId: 'Sumo_Deadlift',
+    tips: [
+      'Wide stance with toes pointed outward at 45 degrees',
+      'Grip the bar inside your knees',
+      'Drive hips through the bar to lockout'
+    ]
   },
 
-  // ============================================================
-  // CALVES (3 exercises)
-  // ============================================================
+  // ── Calves (3) ─────────────────────────────────────────────────────────────
   {
     id: 'standing_calf_raise',
     name: 'Standing Calf Raise',
@@ -712,7 +721,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'machine',
     imageId: 'Standing_Calf_Raises',
-    tips: ['Full stretch at the bottom, hold 1 second', 'Rise onto toes, pause and squeeze at top', '3-second negative for maximum growth'],
+    tips: [
+      'Full stretch at the bottom, hold 1 second',
+      'Rise onto the balls of your feet and squeeze',
+      'Targets the gastrocnemius (outer calf muscle)'
+    ]
   },
   {
     id: 'seated_calf_raise',
@@ -721,23 +734,29 @@ export const exercises = [
     secondary: [],
     type: 'isolation',
     equipment: 'machine',
-    imageId: 'Seated_Calf_Raise',
-    tips: ['Pad on lower thigh, balls of feet on platform', 'Targets the soleus (deeper calf muscle)', 'Pause at both top and bottom for 1 second'],
+    imageId: 'Barbell_Seated_Calf_Raise',
+    tips: [
+      'Targets the soleus (deeper calf muscle)',
+      'Knees bent at 90 degrees with pad on thighs',
+      'Pause at both the stretch and the contraction'
+    ]
   },
   {
-    id: 'donkey_calf_raise',
-    name: 'Donkey Calf Raise',
+    id: 'calf_press',
+    name: 'Calf Press on Leg Press',
     muscle: 'Calves',
     secondary: [],
     type: 'isolation',
     equipment: 'machine',
-    imageId: 'Donkey_Calf_Raises',
-    tips: ['Bent over position, pad on lower back', 'Deep stretch at bottom with a pause', 'Arnold loved these for a reason'],
+    imageId: 'Calf_Press_On_The_Leg_Press_Machine',
+    tips: [
+      'Place just the balls of your feet on the platform edge',
+      'Push through your toes and hold the contraction',
+      'Use the leg press safety catches for safety'
+    ]
   },
 
-  // ============================================================
-  // CORE (7 exercises)
-  // ============================================================
+  // ── Core (5) ───────────────────────────────────────────────────────────────
   {
     id: 'plank',
     name: 'Plank',
@@ -746,7 +765,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'bodyweight',
     imageId: 'Plank',
-    tips: ['Straight line from head to heels', 'Brace abs as if about to take a punch', 'Do not let hips sag or pike up'],
+    tips: [
+      'Straight line from head to heels',
+      'Squeeze glutes and brace abs as if expecting a punch',
+      'Do not let hips sag or pike up'
+    ]
   },
   {
     id: 'cable_crunch',
@@ -756,7 +779,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'cable',
     imageId: 'Cable_Crunch',
-    tips: ['Kneel facing cable, rope behind head', 'Crunch down by rounding spine', 'Focus on bringing ribs toward pelvis'],
+    tips: [
+      'Kneel facing cable with rope behind your head',
+      'Crunch down by flexing the spine, not the hips',
+      'Hold the contraction for 1 second at the bottom'
+    ]
   },
   {
     id: 'hanging_leg_raise',
@@ -766,17 +793,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'bodyweight',
     imageId: 'Hanging_Leg_Raise',
-    tips: ['Hang from pull-up bar, arms straight', 'Raise legs to parallel or higher', 'Control the swing, do not use momentum'],
-  },
-  {
-    id: 'ab_wheel_rollout',
-    name: 'Ab Wheel Rollout',
-    muscle: 'Core',
-    secondary: ['Shoulders'],
-    type: 'isolation',
-    equipment: 'bodyweight',
-    imageId: 'Ab_Roller',
-    tips: ['Start on knees, roll out as far as you can', 'Keep core braced the entire time', 'Do not let lower back sag'],
+    tips: [
+      'Hang from pull-up bar with arms fully extended',
+      'Raise legs to at least parallel, or higher for more challenge',
+      'Avoid swinging — control the movement'
+    ]
   },
   {
     id: 'russian_twist',
@@ -786,52 +807,28 @@ export const exercises = [
     type: 'isolation',
     equipment: 'bodyweight',
     imageId: 'Russian_Twist',
-    tips: ['Sit with torso at 45 degrees, feet off floor', 'Rotate side to side with weight or medicine ball', 'Keep chest up throughout the movement'],
+    tips: [
+      'Sit with knees bent, lean back at 45 degrees',
+      'Rotate your torso side to side, touching the floor',
+      'Hold a plate or dumbbell for added resistance'
+    ]
   },
   {
-    id: 'decline_crunch',
-    name: 'Decline Crunch',
+    id: 'ab_rollout',
+    name: 'Ab Rollout',
     muscle: 'Core',
-    secondary: [],
+    secondary: ['Shoulders'],
     type: 'isolation',
     equipment: 'bodyweight',
-    imageId: 'Decline_Crunch',
-    tips: ['Hook feet under pads on decline bench', 'Crunch up by rounding the spine', 'Hold a plate on chest for added resistance'],
-  },
-  {
-    id: 'pallof_press',
-    name: 'Pallof Press',
-    muscle: 'Core',
-    secondary: [],
-    type: 'isolation',
-    equipment: 'cable',
-    imageId: 'Pallof_Press',
-    tips: ['Stand sideways to cable at chest height', 'Press handle straight out, resist the rotation', 'Anti-rotation builds functional core strength'],
-  },
-  {
-    id: 'dead_bug',
-    name: 'Dead Bug',
-    muscle: 'Core',
-    secondary: [],
-    type: 'isolation',
-    equipment: 'bodyweight',
-    imageId: 'Dead_Bug',
-    tips: ['Lie on back, arms up, knees at 90 degrees', 'Extend opposite arm and leg while keeping back flat', 'Excellent for core stability and lower back health'],
-  },
-  {
-    id: 'mountain_climber',
-    name: 'Mountain Climbers',
-    muscle: 'Core',
-    secondary: ['Shoulders', 'Quads'],
-    type: 'compound',
-    equipment: 'bodyweight',
-    imageId: 'Mountain_Climbers',
-    tips: ['Push-up position, drive knees to chest alternately', 'Keep hips level, do not let them pike up', 'Great for conditioning and core endurance'],
+    imageId: 'Ab_Roller',
+    tips: [
+      'Kneel on a pad with an ab wheel in front of you',
+      'Roll out slowly while keeping core braced',
+      'Only go as far as you can without your lower back arching'
+    ]
   },
 
-  // ============================================================
-  // FOREARMS (3 exercises)
-  // ============================================================
+  // ── Forearms (2) ───────────────────────────────────────────────────────────
   {
     id: 'wrist_curl',
     name: 'Wrist Curl',
@@ -840,7 +837,11 @@ export const exercises = [
     type: 'isolation',
     equipment: 'barbell',
     imageId: 'Palms-Up_Barbell_Wrist_Curl',
-    tips: ['Forearms on bench, wrists hanging off edge', 'Curl wrists up, squeeze forearm flexors', 'Light weight, high reps (15-20)'],
+    tips: [
+      'Rest forearms on a bench with wrists hanging off',
+      'Curl the bar up using only wrist flexion',
+      'Use a controlled tempo with a pause at the top'
+    ]
   },
   {
     id: 'reverse_curl',
@@ -850,424 +851,1371 @@ export const exercises = [
     type: 'isolation',
     equipment: 'barbell',
     imageId: 'Reverse_Barbell_Curl',
-    tips: ['Overhand (pronated) grip', 'Same motion as a regular curl', 'Targets brachioradialis and forearm extensors'],
-  },
-  {
-    id: 'farmer_carry',
-    name: 'Farmer\'s Carry',
-    muscle: 'Forearms',
-    secondary: ['Core', 'Shoulders'],
-    type: 'compound',
-    equipment: 'dumbbell',
-    imageId: 'Farmers_Walk',
-    tips: ['Heavy dumbbells at sides, walk with purpose', 'Shoulders back and down, core tight', 'Walk 40-60 meters per set'],
-  },
-  {
-    id: 'behind_back_wrist_curl',
-    name: 'Behind-the-Back Wrist Curl',
-    muscle: 'Forearms',
-    secondary: [],
-    type: 'isolation',
-    equipment: 'barbell',
-    imageId: 'Behind_The_Back_Barbell_Wrist_Curl',
-    tips: ['Stand holding barbell behind your back', 'Curl bar up using only your wrists', 'High reps (15-25) work best for forearms'],
-  },
+    tips: [
+      'Overhand (pronated) grip on a barbell or EZ bar',
+      'Curl the weight up while keeping wrists straight',
+      'Targets the brachioradialis and forearm extensors'
+    ]
+  }
 ]
 
-
-// ============================================================
-// WORKOUT PROGRAMS
-// Realistic weights for an intermediate male lifter (~185 lbs BW)
-// ============================================================
+// ─────────────────────────────────────────────────────────────────────────────
+// Programs — 16 programs across 5 day-counts and 6 goals
+// ─────────────────────────────────────────────────────────────────────────────
 
 export const programs = {
-
-  // ===========================================================
-  // 3-DAY PROGRAMS
-  // ===========================================================
   3: [
     {
+      id: 'p_3_1',
       name: 'Full Body Power',
+      goal: 'BUILD STRENGTH',
       type: 'Full Body',
-      tags: ['Beginner', 'Intermediate', 'Strength'],
-      desc: 'Hit every major muscle group 3x/week with compound movements. A/B/C rotation maximizes recovery while building serious strength.',
+      tags: ['Beginner', 'Strength'],
+      description: 'Hit every major muscle group 3x/week with compound movements. A/B/C rotation maximizes recovery while building foundational strength.',
       days: [
         {
           name: 'Full Body A — Squat Focus',
           exercises: [
-            { exerciseId: 'squat', sets: 4, reps: '6-8', weight: 225 },
-            { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: 185 },
-            { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: 155 },
-            { exerciseId: 'ohp', sets: 3, reps: '8-10', weight: 115 },
-            { exerciseId: 'barbell_curl', sets: 3, reps: '10-12', weight: 75 },
-            { exerciseId: 'plank', sets: 3, reps: '45s', weight: 0 },
-          ],
+            { exerciseId: 'squat', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'ohp', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '45s', weight: null }
+          ]
         },
         {
           name: 'Full Body B — Deadlift Focus',
           exercises: [
-            { exerciseId: 'deadlift', sets: 4, reps: '5-6', weight: 275 },
-            { exerciseId: 'incline_db', sets: 3, reps: '8-10', weight: 70 },
-            { exerciseId: 'pullups', sets: 3, reps: 'max', weight: 0 },
-            { exerciseId: 'lunges', sets: 3, reps: '10/leg', weight: 50 },
-            { exerciseId: 'face_pull', sets: 3, reps: '15-20', weight: 40 },
-            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: 55 },
-          ],
+            { exerciseId: 'deadlift', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'incline_db', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'pullups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '10-12', weight: null }
+          ]
         },
         {
           name: 'Full Body C — Variation Day',
           exercises: [
-            { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: 360 },
-            { exerciseId: 'dips', sets: 3, reps: 'max', weight: 0 },
-            { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: 120 },
-            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10-12', weight: 55 },
-            { exerciseId: 'leg_curl', sets: 3, reps: '12', weight: 100 },
-            { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: 80 },
-          ],
-        },
-      ],
+            { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'flat_db_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: null }
+          ]
+        }
+      ]
     },
+    {
+      id: 'p_3_2',
+      name: 'Beginner Shape Up',
+      goal: 'GET IN SHAPE',
+      type: 'Full Body',
+      tags: ['Beginner', 'General Fitness'],
+      description: 'An excellent entry point for new lifters. Build foundational strength, learn key movement patterns, and develop consistency.',
+      days: [
+        {
+          name: 'Day 1 — Foundations',
+          exercises: [
+            { exerciseId: 'goblet_squat', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '45s', weight: null }
+          ]
+        },
+        {
+          name: 'Day 2 — Posterior & Press',
+          exercises: [
+            { exerciseId: 'rdl', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Day 3 — Core & Compounds',
+          exercises: [
+            { exerciseId: 'leg_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'flat_db_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '10', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_3_3',
+      name: 'Fat Burner Full Body',
+      goal: 'LOSE WEIGHT',
+      type: 'Full Body',
+      tags: ['Beginner', 'Fat Loss', 'High Rep'],
+      description: 'Higher rep ranges with shorter rest periods to maximize calorie burn while preserving muscle. Compound-heavy for metabolic demand.',
+      days: [
+        {
+          name: 'Burn A — Lower Emphasis',
+          exercises: [
+            { exerciseId: 'goblet_squat', sets: 4, reps: '15', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '45s', weight: null },
+            { exerciseId: 'russian_twist', sets: 3, reps: '20', weight: null }
+          ]
+        },
+        {
+          name: 'Burn B — Upper Emphasis',
+          exercises: [
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'flat_db_press', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Burn C — Total Body',
+          exercises: [
+            { exerciseId: 'deadlift', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'barbell_row', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '20', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_3_4', name: 'Lean & Strong', goal: 'GET LEAN', type: 'Full Body',
+      tags: ['Intermediate', 'Recomposition', 'Balanced'],
+      description: 'Build strength while staying lean. Moderate weight, controlled tempo, compound-heavy with strategic isolation. Ideal for body recomposition.',
+      days: [
+        { name: 'Strength & Sculpt A', exercises: [
+          { exerciseId: 'squat', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'lateral_raise', sets: 3, reps: '12-15', weight: null },
+          { exerciseId: 'plank', sets: 3, reps: '45s', weight: null }
+        ]},
+        { name: 'Strength & Sculpt B', exercises: [
+          { exerciseId: 'deadlift', sets: 4, reps: '5-6', weight: null },
+          { exerciseId: 'flat_db_press', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'lat_pulldown', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: null }
+        ]},
+        { name: 'Strength & Sculpt C', exercises: [
+          { exerciseId: 'bulgarian_split_squat', sets: 4, reps: '10', weight: null },
+          { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'incline_bench', sets: 3, reps: '8-10', weight: null },
+          { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_3_5', name: 'Muscle Builder 3', goal: 'BUILD MUSCLE', type: 'Full Body',
+      tags: ['Intermediate', 'Hypertrophy', 'Size'],
+      description: 'Full-body hypertrophy 3 days per week. Higher volume with compound lifts driving growth and isolation work for detail.',
+      days: [
+        { name: 'Hypertrophy A', exercises: [
+          { exerciseId: 'bench_press', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'squat', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'db_shoulder_press', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'barbell_curl', sets: 3, reps: '10-12', weight: null }
+        ]},
+        { name: 'Hypertrophy B', exercises: [
+          { exerciseId: 'incline_db', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'rdl', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: null },
+          { exerciseId: 'skull_crusher', sets: 3, reps: '10-12', weight: null }
+        ]},
+        { name: 'Hypertrophy C', exercises: [
+          { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'flat_db_press', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'hip_thrust', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_3_6', name: 'Bulk Up Basics', goal: 'BULK UP', type: 'Full Body',
+      tags: ['Beginner', 'Mass Gain', 'Calorie Surplus'],
+      description: 'Designed for lifters in a calorie surplus looking to pack on size. Heavy compounds with high volume accessories to maximize growth during a bulk.',
+      days: [
+        { name: 'Mass A — Squat + Press', exercises: [
+          { exerciseId: 'squat', sets: 5, reps: '5-6', weight: null },
+          { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'tricep_dips', sets: 3, reps: '8-10', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 4, reps: '12', weight: null }
+        ]},
+        { name: 'Mass B — Deadlift + Press', exercises: [
+          { exerciseId: 'deadlift', sets: 5, reps: '5', weight: null },
+          { exerciseId: 'ohp', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'chinups', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'barbell_curl', sets: 3, reps: '8-10', weight: null },
+          { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+        ]},
+        { name: 'Mass C — Volume', exercises: [
+          { exerciseId: 'front_squat', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'incline_bench', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'tbar_row', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'lateral_raise', sets: 3, reps: '12-15', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '10-12', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_3_7', name: 'Balanced Athlete', goal: 'OVERALL FITNESS', type: 'Full Body',
+      tags: ['Beginner', 'Functional', 'All-Around'],
+      description: 'A well-rounded program for general fitness. Equal focus on strength, endurance, and mobility. Great for athletes or anyone wanting balanced development.',
+      days: [
+        { name: 'Push + Lower', exercises: [
+          { exerciseId: 'goblet_squat', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'flat_db_press', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'ohp', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'cable_fly', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'russian_twist', sets: 3, reps: '20', weight: null }
+        ]},
+        { name: 'Pull + Lower', exercises: [
+          { exerciseId: 'rdl', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'lat_pulldown', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'single_arm_db_row', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null }
+        ]},
+        { name: 'Compound Mix', exercises: [
+          { exerciseId: 'squat', sets: 3, reps: '8', weight: null },
+          { exerciseId: 'bench_press', sets: 3, reps: '8', weight: null },
+          { exerciseId: 'barbell_row', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'hip_thrust', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_3_8', name: 'Fat Burner Circuits', goal: 'LOSE WEIGHT', type: 'Full Body',
+      tags: ['Intermediate', 'Circuit', 'Metabolic'],
+      description: 'Higher intensity, minimal rest, compound-dominant circuits designed to torch calories. Shorter sessions, bigger burn. Pairs perfectly with a calorie deficit.',
+      days: [
+        { name: 'Metabolic Upper', exercises: [
+          { exerciseId: 'bench_press', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'barbell_row', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'db_shoulder_press', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'tricep_pushdown', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'cable_crunch', sets: 3, reps: '20', weight: null }
+        ]},
+        { name: 'Metabolic Lower', exercises: [
+          { exerciseId: 'squat', sets: 4, reps: '10', weight: null },
+          { exerciseId: 'rdl', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'leg_press', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 3, reps: '20', weight: null }
+        ]},
+        { name: 'Metabolic Total Body', exercises: [
+          { exerciseId: 'deadlift', sets: 3, reps: '8', weight: null },
+          { exerciseId: 'incline_db', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'goblet_squat', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'hanging_leg_raise', sets: 3, reps: '15', weight: null }
+        ]}
+      ]
+    }
   ],
 
-  // ===========================================================
-  // 4-DAY PROGRAMS
-  // ===========================================================
   4: [
-    // Program 1: Upper / Lower
     {
-      name: 'Upper / Lower',
+      id: 'p_4_1',
+      name: 'Upper / Lower Hypertrophy',
+      goal: 'BUILD MUSCLE',
       type: 'Upper/Lower',
-      tags: ['Intermediate', 'Lean Bulk', 'Hypertrophy'],
-      desc: 'Each muscle 2x/week. Perfect balance of volume and recovery for building lean mass with strength and hypertrophy days.',
+      tags: ['Intermediate', 'Hypertrophy'],
+      description: 'Each muscle trained 2x/week. Perfect balance of volume and recovery for building lean mass with progressive overload.',
       days: [
         {
           name: 'Upper A — Strength',
           exercises: [
-            { exerciseId: 'bench_press', sets: 4, reps: '5-6', weight: 195 },
-            { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: 165 },
-            { exerciseId: 'ohp', sets: 3, reps: '6-8', weight: 120 },
-            { exerciseId: 'chinups', sets: 3, reps: '6-8', weight: 25 },
-            { exerciseId: 'barbell_curl', sets: 3, reps: '10', weight: 80 },
-            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12', weight: 60 },
-          ],
+            { exerciseId: 'bench_press', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'ohp', sets: 3, reps: '6-8', weight: null },
+            { exerciseId: 'chinups', sets: 3, reps: '6-8', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '10', weight: null }
+          ]
         },
         {
           name: 'Lower A — Strength',
           exercises: [
-            { exerciseId: 'squat', sets: 4, reps: '5-6', weight: 245 },
-            { exerciseId: 'rdl', sets: 3, reps: '8-10', weight: 205 },
-            { exerciseId: 'leg_press', sets: 3, reps: '10-12', weight: 360 },
-            { exerciseId: 'leg_curl', sets: 3, reps: '10-12', weight: 110 },
-            { exerciseId: 'standing_calf_raise', sets: 4, reps: '12-15', weight: 180 },
-            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12-15', weight: 0 },
-          ],
+            { exerciseId: 'squat', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '12-15', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+          ]
         },
         {
-          name: 'Upper B — Hypertrophy',
+          name: 'Upper B — Volume',
           exercises: [
-            { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: 70 },
-            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: 140 },
-            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: 25 },
-            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: 30 },
-            { exerciseId: 'cable_row', sets: 3, reps: '12-15', weight: 110 },
-            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: 35 },
-            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12-15', weight: 50 },
-          ],
+            { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: null }
+          ]
         },
         {
-          name: 'Lower B — Hypertrophy',
+          name: 'Lower B — Volume',
           exercises: [
-            { exerciseId: 'leg_press', sets: 4, reps: '12-15', weight: 320 },
-            { exerciseId: 'hip_thrust', sets: 4, reps: '10-12', weight: 225 },
-            { exerciseId: 'bulgarian_split_squat', sets: 3, reps: '10/leg', weight: 45 },
-            { exerciseId: 'seated_leg_curl', sets: 3, reps: '12-15', weight: 90 },
-            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: 120 },
-            { exerciseId: 'seated_calf_raise', sets: 4, reps: '15-20', weight: 90 },
-            { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: 80 },
-          ],
-        },
-      ],
+            { exerciseId: 'leg_press', sets: 4, reps: '12-15', weight: null },
+            { exerciseId: 'hip_thrust', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'seated_calf_raise', sets: 3, reps: '15-20', weight: null }
+          ]
+        }
+      ]
     },
-
-    // Program 2: Push Pull Legs + Arms
     {
-      name: 'Push Pull Legs + Arms',
-      type: 'PPL+Arms',
-      tags: ['Intermediate', 'Advanced', 'Bodybuilding', 'Hypertrophy'],
-      desc: 'Classic PPL with a dedicated arm and shoulder day. Great for bringing up lagging arms while still hitting the big lifts hard.',
+      id: 'p_4_2',
+      name: 'Upper / Lower Strength',
+      goal: 'BUILD STRENGTH',
+      type: 'Upper/Lower',
+      tags: ['Intermediate', 'Powerlifting'],
+      description: 'Heavy compound lifts with low reps and long rest. Designed to build raw strength on squat, bench, deadlift, and OHP.',
       days: [
         {
-          name: 'Push — Chest & Triceps',
+          name: 'Upper A — Heavy Bench',
           exercises: [
-            { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: 195 },
-            { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: 70 },
-            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: 30 },
-            { exerciseId: 'ohp', sets: 3, reps: '8-10', weight: 115 },
-            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: 55 },
-            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12-15', weight: 50 },
-          ],
+            { exerciseId: 'bench_press', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'barbell_row', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'close_grip_bench', sets: 3, reps: '6-8', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null }
+          ]
         },
         {
-          name: 'Pull — Back & Biceps',
+          name: 'Lower A — Heavy Squat',
           exercises: [
-            { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: 175 },
-            { exerciseId: 'pullups', sets: 4, reps: '8-10', weight: 0 },
-            { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: 120 },
-            { exerciseId: 'cable_pullover', sets: 3, reps: '12-15', weight: 60 },
-            { exerciseId: 'barbell_curl', sets: 3, reps: '10-12', weight: 75 },
-            { exerciseId: 'face_pull', sets: 3, reps: '15-20', weight: 40 },
-          ],
+            { exerciseId: 'squat', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '6-8', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null }
+          ]
         },
         {
-          name: 'Legs — Quads, Hams & Glutes',
+          name: 'Upper B — Heavy OHP',
           exercises: [
-            { exerciseId: 'squat', sets: 4, reps: '6-8', weight: 245 },
-            { exerciseId: 'rdl', sets: 4, reps: '8-10', weight: 205 },
-            { exerciseId: 'leg_press', sets: 3, reps: '10-12', weight: 360 },
-            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: 120 },
-            { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: 100 },
-            { exerciseId: 'standing_calf_raise', sets: 4, reps: '15-20', weight: 180 },
-          ],
+            { exerciseId: 'ohp', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'chinups', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'incline_bench', sets: 3, reps: '6-8', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '8-10', weight: null }
+          ]
         },
         {
-          name: 'Arms & Shoulders',
+          name: 'Lower B — Heavy Deadlift',
           exercises: [
-            { exerciseId: 'db_shoulder_press', sets: 4, reps: '8-10', weight: 55 },
-            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: 25 },
-            { exerciseId: 'ez_bar_curl', sets: 3, reps: '10-12', weight: 75 },
-            { exerciseId: 'skull_crusher', sets: 3, reps: '10-12', weight: 65 },
-            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: 35 },
-            { exerciseId: 'tricep_kickback', sets: 3, reps: '12-15', weight: 25 },
-            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: 20 },
-          ],
-        },
-      ],
+            { exerciseId: 'deadlift', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'front_squat', sets: 3, reps: '5-6', weight: null },
+            { exerciseId: 'good_morning', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+          ]
+        }
+      ]
     },
+    {
+      id: 'p_4_3',
+      name: 'Lean & Tone',
+      goal: 'GET LEAN',
+      type: 'Upper/Lower',
+      tags: ['Intermediate', 'Cutting', 'Definition'],
+      description: 'Moderate weight with higher reps to maintain muscle while cutting. Supersets and controlled tempos keep heart rate elevated.',
+      days: [
+        {
+          name: 'Upper A',
+          exercises: [
+            { exerciseId: 'incline_db', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'arnold_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Lower A',
+          exercises: [
+            { exerciseId: 'bulgarian_split_squat', sets: 4, reps: '10', weight: null },
+            { exerciseId: 'rdl', sets: 4, reps: '10', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'seated_leg_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Upper B',
+          exercises: [
+            { exerciseId: 'flat_db_press', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 4, reps: '15', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'concentration_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Lower B',
+          exercises: [
+            { exerciseId: 'hack_squat', sets: 4, reps: '12', weight: null },
+            { exerciseId: 'hip_thrust', sets: 4, reps: '12', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'calf_press', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '20', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_4_4', name: 'Mass Builder 4', goal: 'BULK UP', type: 'Upper/Lower',
+      tags: ['Intermediate', 'Mass Gain', 'Calorie Surplus'],
+      description: 'High-volume Upper/Lower split optimized for a calorie surplus. Heavy compound lifts with higher set counts maximize growth when fuel is abundant.',
+      days: [
+        { name: 'Upper A — Heavy Compounds', exercises: [
+          { exerciseId: 'bench_press', sets: 5, reps: '5-6', weight: null },
+          { exerciseId: 'barbell_row', sets: 5, reps: '5-6', weight: null },
+          { exerciseId: 'ohp', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'chinups', sets: 3, reps: '6-8', weight: null },
+          { exerciseId: 'barbell_curl', sets: 3, reps: '8-10', weight: null }
+        ]},
+        { name: 'Lower A — Quad Dominant', exercises: [
+          { exerciseId: 'squat', sets: 5, reps: '5-6', weight: null },
+          { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 4, reps: '12', weight: null },
+          { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+        ]},
+        { name: 'Upper B — Hypertrophy', exercises: [
+          { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'db_shoulder_press', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+          { exerciseId: 'skull_crusher', sets: 3, reps: '10-12', weight: null }
+        ]},
+        { name: 'Lower B — Posterior Chain', exercises: [
+          { exerciseId: 'deadlift', sets: 4, reps: '4-6', weight: null },
+          { exerciseId: 'rdl', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'hip_thrust', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: null },
+          { exerciseId: 'seated_calf_raise', sets: 3, reps: '15-20', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_4_5', name: 'Shred 4-Day', goal: 'LOSE WEIGHT', type: 'Upper/Lower',
+      tags: ['Intermediate', 'Fat Loss', 'Calorie Deficit'],
+      description: 'Designed for cutting phases. Moderate intensity preserves muscle while higher rep ranges and compounds maximize calorie burn per session.',
+      days: [
+        { name: 'Upper A — Push Emphasis', exercises: [
+          { exerciseId: 'incline_bench', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'db_shoulder_press', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'cable_fly', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'lateral_raise', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'tricep_pushdown', sets: 3, reps: '15', weight: null }
+        ]},
+        { name: 'Lower A — Quads & Glutes', exercises: [
+          { exerciseId: 'goblet_squat', sets: 4, reps: '15', weight: null },
+          { exerciseId: 'leg_press', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'hip_thrust', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+        ]},
+        { name: 'Upper B — Pull Emphasis', exercises: [
+          { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null }
+        ]},
+        { name: 'Lower B — Posterior & Core', exercises: [
+          { exerciseId: 'rdl', sets: 4, reps: '10', weight: null },
+          { exerciseId: 'bulgarian_split_squat', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 3, reps: '20', weight: null },
+          { exerciseId: 'cable_crunch', sets: 3, reps: '20', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_4_6', name: 'Functional Fitness', goal: 'OVERALL FITNESS', type: 'Upper/Lower',
+      tags: ['Beginner', 'Balanced', 'Athletic'],
+      description: 'Balanced strength and conditioning. Hits every major movement pattern twice per week with moderate volume. Perfect for general health and athletic performance.',
+      days: [
+        { name: 'Upper A — Push + Pull', exercises: [
+          { exerciseId: 'flat_db_press', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'barbell_row', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'arnold_press', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'barbell_curl', sets: 3, reps: '12', weight: null }
+        ]},
+        { name: 'Lower A — Squat Pattern', exercises: [
+          { exerciseId: 'squat', sets: 3, reps: '8', weight: null },
+          { exerciseId: 'rdl', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'leg_extension', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null }
+        ]},
+        { name: 'Upper B — Pull + Push', exercises: [
+          { exerciseId: 'lat_pulldown', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'incline_db', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'db_shoulder_press', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'single_arm_db_row', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'tricep_pushdown', sets: 3, reps: '12', weight: null }
+        ]},
+        { name: 'Lower B — Hinge Pattern', exercises: [
+          { exerciseId: 'deadlift', sets: 3, reps: '6', weight: null },
+          { exerciseId: 'leg_press', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_4_7', name: 'Starter Pack', goal: 'GET IN SHAPE', type: 'Upper/Lower',
+      tags: ['Beginner', 'Habit Building', 'Simple'],
+      description: 'Your first real training program. Simple movements, clear progression, manageable volume. Build the habit of training 4 times per week.',
+      days: [
+        { name: 'Upper A', exercises: [
+          { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null },
+          { exerciseId: 'lat_pulldown', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'db_shoulder_press', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'plank', sets: 3, reps: '45s', weight: null }
+        ]},
+        { name: 'Lower A', exercises: [
+          { exerciseId: 'goblet_squat', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'leg_press', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 3, reps: '15', weight: null }
+        ]},
+        { name: 'Upper B', exercises: [
+          { exerciseId: 'flat_db_press', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'barbell_row', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'lateral_raise', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'tricep_pushdown', sets: 3, reps: '12', weight: null }
+        ]},
+        { name: 'Lower B', exercises: [
+          { exerciseId: 'leg_press', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'rdl', sets: 3, reps: '10', weight: null },
+          { exerciseId: 'leg_extension', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'hip_thrust', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: null }
+        ]}
+      ]
+    },
+    {
+      id: 'p_4_8', name: 'Lean Bulk', goal: 'BULK UP', type: 'Upper/Lower',
+      tags: ['Intermediate', 'Lean Gain', 'Controlled Surplus'],
+      description: 'Clean bulking with precision. Progressive overload on compounds with controlled volume to gain muscle without excess fat. Moderate 300-500 calorie surplus.',
+      days: [
+        { name: 'Upper A — Strength Focus', exercises: [
+          { exerciseId: 'bench_press', sets: 4, reps: '5-6', weight: null },
+          { exerciseId: 'pullups', sets: 4, reps: '6-8', weight: null },
+          { exerciseId: 'ohp', sets: 3, reps: '8-10', weight: null },
+          { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+          { exerciseId: 'hammer_curl', sets: 3, reps: '10-12', weight: null }
+        ]},
+        { name: 'Lower A — Strength Focus', exercises: [
+          { exerciseId: 'squat', sets: 4, reps: '5-6', weight: null },
+          { exerciseId: 'good_morning', sets: 3, reps: '8-10', weight: null },
+          { exerciseId: 'leg_press', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'standing_calf_raise', sets: 4, reps: '10-12', weight: null },
+          { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+        ]},
+        { name: 'Upper B — Volume Focus', exercises: [
+          { exerciseId: 'incline_bench', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'tbar_row', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'cable_fly', sets: 3, reps: '12', weight: null },
+          { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12', weight: null }
+        ]},
+        { name: 'Lower B — Volume Focus', exercises: [
+          { exerciseId: 'front_squat', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'rdl', sets: 4, reps: '8-10', weight: null },
+          { exerciseId: 'hip_thrust', sets: 3, reps: '10-12', weight: null },
+          { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: null },
+          { exerciseId: 'seated_calf_raise', sets: 3, reps: '15', weight: null }
+        ]}
+      ]
+    }
   ],
 
-  // ===========================================================
-  // 5-DAY PROGRAMS
-  // ===========================================================
   5: [
-    // Program 1: PPL + Upper/Lower
     {
-      name: 'Push Pull Legs + Upper Lower',
-      type: 'PPLUL',
-      tags: ['Advanced', 'Muscle Building', 'Hypertrophy'],
-      desc: 'Best of both worlds. PPL for targeted volume, then Upper/Lower for frequency. 5-day split for serious gains.',
-      days: [
-        {
-          name: 'Push — Chest, Shoulders & Triceps',
-          exercises: [
-            { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: 195 },
-            { exerciseId: 'ohp', sets: 3, reps: '8-10', weight: 115 },
-            { exerciseId: 'incline_db', sets: 3, reps: '10-12', weight: 70 },
-            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: 25 },
-            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: 60 },
-            { exerciseId: 'cable_fly', sets: 3, reps: '15', weight: 30 },
-          ],
-        },
-        {
-          name: 'Pull — Back & Biceps',
-          exercises: [
-            { exerciseId: 'deadlift', sets: 4, reps: '5', weight: 295 },
-            { exerciseId: 'pullups', sets: 4, reps: '8-10', weight: 0 },
-            { exerciseId: 'barbell_row', sets: 3, reps: '8-10', weight: 165 },
-            { exerciseId: 'face_pull', sets: 3, reps: '15-20', weight: 40 },
-            { exerciseId: 'barbell_curl', sets: 3, reps: '10-12', weight: 80 },
-            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: 35 },
-          ],
-        },
-        {
-          name: 'Legs — Full Lower Body',
-          exercises: [
-            { exerciseId: 'squat', sets: 4, reps: '6-8', weight: 245 },
-            { exerciseId: 'rdl', sets: 3, reps: '8-10', weight: 205 },
-            { exerciseId: 'leg_press', sets: 3, reps: '12', weight: 360 },
-            { exerciseId: 'hip_thrust', sets: 3, reps: '10-12', weight: 225 },
-            { exerciseId: 'leg_curl', sets: 3, reps: '12', weight: 100 },
-            { exerciseId: 'standing_calf_raise', sets: 4, reps: '15', weight: 180 },
-          ],
-        },
-        {
-          name: 'Upper — Hypertrophy',
-          exercises: [
-            { exerciseId: 'incline_bench', sets: 4, reps: '8-10', weight: 155 },
-            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: 140 },
-            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10-12', weight: 55 },
-            { exerciseId: 'cable_row', sets: 3, reps: '12', weight: 120 },
-            { exerciseId: 'lateral_raise', sets: 3, reps: '15', weight: 20 },
-            { exerciseId: 'skull_crusher', sets: 3, reps: '12', weight: 65 },
-            { exerciseId: 'incline_db_curl', sets: 3, reps: '12', weight: 30 },
-          ],
-        },
-        {
-          name: 'Lower — Hypertrophy',
-          exercises: [
-            { exerciseId: 'hack_squat', sets: 4, reps: '10-12', weight: 230 },
-            { exerciseId: 'hip_thrust', sets: 4, reps: '12', weight: 205 },
-            { exerciseId: 'bulgarian_split_squat', sets: 3, reps: '10/leg', weight: 45 },
-            { exerciseId: 'seated_leg_curl', sets: 3, reps: '12-15', weight: 95 },
-            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: 110 },
-            { exerciseId: 'seated_calf_raise', sets: 4, reps: '15-20', weight: 90 },
-            { exerciseId: 'pallof_press', sets: 3, reps: '12/side', weight: 35 },
-          ],
-        },
-      ],
-    },
-
-    // Program 2: Bro Split
-    {
-      name: 'Classic Bro Split',
+      id: 'p_5_1',
+      name: 'Bro Split Classic',
+      goal: 'BUILD MUSCLE',
       type: 'Bro Split',
-      tags: ['Intermediate', 'Bodybuilding', 'Hypertrophy'],
-      desc: 'One muscle group per day, maximum volume per session. The bodybuilding classic that has built countless physiques.',
+      tags: ['Intermediate', 'Bodybuilding'],
+      description: 'One muscle group per day with maximum volume per session. The classic bodybuilding approach for serious hypertrophy.',
       days: [
         {
           name: 'Chest',
           exercises: [
-            { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: 195 },
-            { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: 70 },
-            { exerciseId: 'decline_bench', sets: 3, reps: '8-10', weight: 185 },
-            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: 30 },
-            { exerciseId: 'incline_db_fly', sets: 3, reps: '12-15', weight: 30 },
-            { exerciseId: 'pushups', sets: 3, reps: 'max', weight: 0 },
-          ],
+            { exerciseId: 'bench_press', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'incline_db', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'machine_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null }
+          ]
         },
         {
           name: 'Back',
           exercises: [
-            { exerciseId: 'deadlift', sets: 4, reps: '5', weight: 295 },
-            { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: 165 },
-            { exerciseId: 'pullups', sets: 4, reps: '8-10', weight: 0 },
-            { exerciseId: 'single_arm_db_row', sets: 3, reps: '10/arm', weight: 75 },
-            { exerciseId: 'lat_pulldown', sets: 3, reps: '12', weight: 140 },
-            { exerciseId: 'cable_pullover', sets: 3, reps: '12-15', weight: 60 },
-            { exerciseId: 'face_pull', sets: 3, reps: '15-20', weight: 40 },
-          ],
+            { exerciseId: 'deadlift', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '10-12', weight: null }
+          ]
         },
         {
           name: 'Shoulders',
           exercises: [
-            { exerciseId: 'ohp', sets: 4, reps: '6-8', weight: 120 },
-            { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: 45 },
-            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: 25 },
-            { exerciseId: 'cable_lateral_raise', sets: 3, reps: '15', weight: 20 },
-            { exerciseId: 'rear_delt_fly', sets: 4, reps: '15', weight: 20 },
-            { exerciseId: 'front_raise', sets: 3, reps: '12', weight: 25 },
-            { exerciseId: 'upright_row', sets: 3, reps: '10-12', weight: 75 },
-          ],
+            { exerciseId: 'ohp', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'front_raise', sets: 3, reps: '12', weight: null }
+          ]
         },
         {
           name: 'Legs',
           exercises: [
-            { exerciseId: 'squat', sets: 4, reps: '6-8', weight: 245 },
-            { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: 380 },
-            { exerciseId: 'rdl', sets: 4, reps: '8-10', weight: 205 },
-            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: 120 },
-            { exerciseId: 'leg_curl', sets: 3, reps: '12', weight: 100 },
-            { exerciseId: 'hip_thrust', sets: 3, reps: '10-12', weight: 225 },
-            { exerciseId: 'standing_calf_raise', sets: 5, reps: '15-20', weight: 180 },
-          ],
+            { exerciseId: 'squat', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '15', weight: null }
+          ]
         },
         {
           name: 'Arms',
           exercises: [
-            { exerciseId: 'barbell_curl', sets: 4, reps: '8-10', weight: 80 },
-            { exerciseId: 'close_grip_bench', sets: 4, reps: '8-10', weight: 155 },
-            { exerciseId: 'hammer_curl', sets: 3, reps: '10-12', weight: 35 },
-            { exerciseId: 'skull_crusher', sets: 3, reps: '10-12', weight: 65 },
-            { exerciseId: 'preacher_curl', sets: 3, reps: '12', weight: 60 },
-            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12-15', weight: 50 },
-            { exerciseId: 'reverse_curl', sets: 3, reps: '12-15', weight: 45 },
-          ],
-        },
-      ],
+            { exerciseId: 'barbell_curl', sets: 4, reps: '10', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 4, reps: '12', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'skull_crusher', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'concentration_curl', sets: 3, reps: '12', weight: null }
+          ]
+        }
+      ]
     },
+    {
+      id: 'p_5_2',
+      name: 'PPL Foundation',
+      goal: 'OVERALL FITNESS',
+      type: 'PPL',
+      tags: ['Intermediate', 'Balanced'],
+      description: 'Push, Pull, Legs with two accessory days. A well-rounded program that builds strength and muscle across all movement patterns.',
+      days: [
+        {
+          name: 'Push',
+          exercises: [
+            { exerciseId: 'bench_press', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'ohp', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'incline_db', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: null }
+          ]
+        },
+        {
+          name: 'Pull',
+          exercises: [
+            { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'pullups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '10-12', weight: null }
+          ]
+        },
+        {
+          name: 'Legs',
+          exercises: [
+            { exerciseId: 'squat', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Upper Accessory',
+          exercises: [
+            { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'tbar_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Lower Accessory & Core',
+          exercises: [
+            { exerciseId: 'bulgarian_split_squat', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'hip_thrust', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'seated_leg_curl', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'seated_calf_raise', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_5_3',
+      name: 'Shred Protocol',
+      goal: 'GET LEAN',
+      type: 'Bro Split',
+      tags: ['Intermediate', 'Cutting', 'Definition'],
+      description: 'High volume, moderate intensity. Designed to maximize caloric expenditure while sculpting each muscle group with isolation work.',
+      days: [
+        {
+          name: 'Chest & Core',
+          exercises: [
+            { exerciseId: 'incline_bench', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'flat_db_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '20', weight: null }
+          ]
+        },
+        {
+          name: 'Back & Rear Delts',
+          exercises: [
+            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Shoulders & Traps',
+          exercises: [
+            { exerciseId: 'db_shoulder_press', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 4, reps: '15', weight: null },
+            { exerciseId: 'front_raise', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'arnold_press', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Legs',
+          exercises: [
+            { exerciseId: 'hack_squat', sets: 4, reps: '12', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'seated_leg_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '20', weight: null }
+          ]
+        },
+        {
+          name: 'Arms',
+          exercises: [
+            { exerciseId: 'preacher_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'skull_crusher', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'incline_db_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'wrist_curl', sets: 3, reps: '15', weight: null }
+          ]
+        }
+      ]
+    }
   ],
 
-  // ===========================================================
-  // 6-DAY PROGRAMS
-  // ===========================================================
   6: [
     {
-      name: 'Push Pull Legs x2',
+      id: 'p_6_1',
+      name: 'PPL x2 Advanced',
+      goal: 'BUILD MUSCLE',
       type: 'PPL x2',
-      tags: ['Advanced', 'Maximum Volume', 'Bodybuilding', 'Hypertrophy'],
-      desc: 'The gold standard for advanced lifters. Each muscle hit 2x/week with high volume. Push/Pull/Legs repeated with strength and hypertrophy variation.',
+      tags: ['Advanced', 'Volume', 'Hypertrophy'],
+      description: 'The gold standard for advanced lifters. Push/Pull/Legs repeated twice per week with strength and hypertrophy variation.',
       days: [
         {
           name: 'Push A — Strength',
           exercises: [
-            { exerciseId: 'bench_press', sets: 4, reps: '5-6', weight: 205 },
-            { exerciseId: 'ohp', sets: 4, reps: '6-8', weight: 120 },
-            { exerciseId: 'incline_db', sets: 3, reps: '8-10', weight: 75 },
-            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: 25 },
-            { exerciseId: 'tricep_pushdown', sets: 3, reps: '10-12', weight: 60 },
-            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12-15', weight: 50 },
-          ],
+            { exerciseId: 'bench_press', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'ohp', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'incline_db', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'tricep_dips', sets: 3, reps: '8-10', weight: null }
+          ]
         },
         {
           name: 'Pull A — Strength',
           exercises: [
-            { exerciseId: 'deadlift', sets: 4, reps: '4-6', weight: 315 },
-            { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: 175 },
-            { exerciseId: 'pullups', sets: 4, reps: '6-8', weight: 25 },
-            { exerciseId: 'face_pull', sets: 3, reps: '15-20', weight: 40 },
-            { exerciseId: 'barbell_curl', sets: 3, reps: '8-10', weight: 80 },
-            { exerciseId: 'hammer_curl', sets: 3, reps: '10-12', weight: 40 },
-          ],
+            { exerciseId: 'deadlift', sets: 4, reps: '4-6', weight: null },
+            { exerciseId: 'barbell_row', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'pullups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '8-10', weight: null }
+          ]
         },
         {
           name: 'Legs A — Strength',
           exercises: [
-            { exerciseId: 'squat', sets: 4, reps: '5-6', weight: 255 },
-            { exerciseId: 'rdl', sets: 4, reps: '6-8', weight: 225 },
-            { exerciseId: 'leg_press', sets: 3, reps: '8-10', weight: 400 },
-            { exerciseId: 'leg_curl', sets: 3, reps: '10-12', weight: 110 },
-            { exerciseId: 'standing_calf_raise', sets: 4, reps: '10-12', weight: 200 },
-            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12-15', weight: 0 },
-          ],
+            { exerciseId: 'squat', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'rdl', sets: 4, reps: '6-8', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null }
+          ]
         },
         {
           name: 'Push B — Hypertrophy',
           exercises: [
-            { exerciseId: 'incline_bench', sets: 4, reps: '8-10', weight: 155 },
-            { exerciseId: 'flat_db_press', sets: 3, reps: '10-12', weight: 70 },
-            { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: 45 },
-            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: 30 },
-            { exerciseId: 'cable_lateral_raise', sets: 4, reps: '15', weight: 20 },
-            { exerciseId: 'skull_crusher', sets: 3, reps: '12', weight: 60 },
-            { exerciseId: 'diamond_pushup', sets: 2, reps: 'max', weight: 0 },
-          ],
+            { exerciseId: 'incline_bench', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'flat_db_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'overhead_tricep_ext', sets: 3, reps: '12-15', weight: null }
+          ]
         },
         {
           name: 'Pull B — Hypertrophy',
           exercises: [
-            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: 140 },
-            { exerciseId: 'cable_row', sets: 4, reps: '10-12', weight: 120 },
-            { exerciseId: 'single_arm_db_row', sets: 3, reps: '10-12/arm', weight: 70 },
-            { exerciseId: 'cable_pullover', sets: 3, reps: '12-15', weight: 60 },
-            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: 20 },
-            { exerciseId: 'incline_db_curl', sets: 3, reps: '12', weight: 30 },
-            { exerciseId: 'cable_curl', sets: 3, reps: '12-15', weight: 40 },
-          ],
+            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'tbar_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null }
+          ]
         },
         {
           name: 'Legs B — Hypertrophy',
           exercises: [
-            { exerciseId: 'hack_squat', sets: 4, reps: '10-12', weight: 230 },
-            { exerciseId: 'hip_thrust', sets: 4, reps: '10-12', weight: 225 },
-            { exerciseId: 'bulgarian_split_squat', sets: 3, reps: '10/leg', weight: 45 },
-            { exerciseId: 'seated_leg_curl', sets: 3, reps: '12-15', weight: 95 },
-            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: 110 },
-            { exerciseId: 'seated_calf_raise', sets: 4, reps: '15-20', weight: 90 },
-            { exerciseId: 'cable_crunch', sets: 3, reps: '15-20', weight: 80 },
-          ],
-        },
-      ],
+            { exerciseId: 'hack_squat', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'hip_thrust', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'seated_calf_raise', sets: 3, reps: '15-20', weight: null }
+          ]
+        }
+      ]
     },
+    {
+      id: 'p_6_2',
+      name: 'PPL x2 Lean Machine',
+      goal: 'GET LEAN',
+      type: 'PPL x2',
+      tags: ['Advanced', 'Cutting', 'Fat Loss'],
+      description: 'High frequency training with moderate intensity for maximum fat loss. Keeps metabolism elevated with 6 training days per week.',
+      days: [
+        {
+          name: 'Push A',
+          exercises: [
+            { exerciseId: 'incline_db', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Pull A',
+          exercises: [
+            { exerciseId: 'barbell_row', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'incline_db_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'reverse_curl', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Legs A',
+          exercises: [
+            { exerciseId: 'goblet_squat', sets: 4, reps: '15', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'russian_twist', sets: 3, reps: '20', weight: null }
+          ]
+        },
+        {
+          name: 'Push B',
+          exercises: [
+            { exerciseId: 'flat_db_press', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'arnold_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'machine_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'front_raise', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'skull_crusher', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Pull B',
+          exercises: [
+            { exerciseId: 'chinups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Legs B',
+          exercises: [
+            { exerciseId: 'bulgarian_split_squat', sets: 4, reps: '10', weight: null },
+            { exerciseId: 'cable_pull_through', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'seated_leg_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 3, reps: '20', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_6_3',
+      name: 'PPL x2 Power Builder',
+      goal: 'BUILD STRENGTH',
+      type: 'PPL x2',
+      tags: ['Advanced', 'Powerbuilding'],
+      description: 'Combines heavy compound work with hypertrophy accessories. Build strength on the big lifts while adding size everywhere.',
+      days: [
+        {
+          name: 'Push A — Heavy',
+          exercises: [
+            { exerciseId: 'bench_press', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'ohp', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'close_grip_bench', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Pull A — Heavy',
+          exercises: [
+            { exerciseId: 'deadlift', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'barbell_row', sets: 4, reps: '5-6', weight: null },
+            { exerciseId: 'chinups', sets: 3, reps: '6-8', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '8-10', weight: null }
+          ]
+        },
+        {
+          name: 'Legs A — Heavy',
+          exercises: [
+            { exerciseId: 'squat', sets: 5, reps: '3-5', weight: null },
+            { exerciseId: 'front_squat', sets: 3, reps: '5-6', weight: null },
+            { exerciseId: 'good_morning', sets: 3, reps: '8-10', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '10', weight: null }
+          ]
+        },
+        {
+          name: 'Push B — Volume',
+          exercises: [
+            { exerciseId: 'incline_db', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Pull B — Volume',
+          exercises: [
+            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'tbar_row', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'preacher_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Legs B — Volume',
+          exercises: [
+            { exerciseId: 'leg_press', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'rdl', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null }
+          ]
+        }
+      ]
+    }
   ],
+
+  7: [
+    {
+      id: 'p_7_1',
+      name: 'Everyday Athlete',
+      goal: 'OVERALL FITNESS',
+      type: 'Full Body',
+      tags: ['Active', 'Cardio + Weights'],
+      description: 'For the highly active individual. Alternates weight training with active recovery and core work for 7-day fitness.',
+      days: [
+        {
+          name: 'Weights: Upper Push',
+          exercises: [
+            { exerciseId: 'bench_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'ohp', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Active Recovery: Core',
+          exercises: [
+            { exerciseId: 'plank', sets: 3, reps: '60s', weight: null },
+            { exerciseId: 'russian_twist', sets: 3, reps: '20', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null }
+          ]
+        },
+        {
+          name: 'Weights: Lower',
+          exercises: [
+            { exerciseId: 'squat', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Active Recovery: Mobility',
+          exercises: [
+            { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Weights: Upper Pull',
+          exercises: [
+            { exerciseId: 'barbell_row', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'single_arm_db_row', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Weights: Full Body',
+          exercises: [
+            { exerciseId: 'deadlift', sets: 3, reps: '5', weight: null },
+            { exerciseId: 'incline_db', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'goblet_squat', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Active Recovery: Stretch',
+          exercises: [
+            { exerciseId: 'plank', sets: 3, reps: '60s', weight: null },
+            { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'cable_pull_through', sets: 3, reps: '15', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_7_2',
+      name: 'Transformation Challenge',
+      goal: 'LOSE WEIGHT',
+      type: 'Bro Split',
+      tags: ['Intermediate', 'Fat Loss', '7-Day'],
+      description: 'An aggressive 7-day program for rapid transformation. High frequency keeps metabolism elevated. Rest when you need it.',
+      days: [
+        {
+          name: 'Push',
+          exercises: [
+            { exerciseId: 'incline_bench', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'flat_db_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Pull',
+          exercises: [
+            { exerciseId: 'lat_pulldown', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'reverse_curl', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Legs',
+          exercises: [
+            { exerciseId: 'goblet_squat', sets: 4, reps: '15', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 3, reps: '20', weight: null }
+          ]
+        },
+        {
+          name: 'Core & Conditioning',
+          exercises: [
+            { exerciseId: 'hanging_leg_raise', sets: 4, reps: '12', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '20', weight: null },
+            { exerciseId: 'russian_twist', sets: 3, reps: '20', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '60s', weight: null }
+          ]
+        },
+        {
+          name: 'Upper Compound',
+          exercises: [
+            { exerciseId: 'bench_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'barbell_row', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'ohp', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'pullups', sets: 3, reps: 'max', weight: null }
+          ]
+        },
+        {
+          name: 'Lower Compound',
+          exercises: [
+            { exerciseId: 'squat', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'sumo_deadlift', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'hip_thrust', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'seated_calf_raise', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Active Recovery & Abs',
+          exercises: [
+            { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'wrist_curl', sets: 3, reps: '15', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_7_3',
+      name: 'Complete Muscle Builder',
+      goal: 'BUILD MUSCLE',
+      type: 'Bro Split',
+      tags: ['Advanced', 'Bodybuilding', 'Volume'],
+      description: 'Maximum frequency and volume for the most dedicated lifters. Each muscle group gets its own dedicated day for extreme detail.',
+      days: [
+        {
+          name: 'Chest',
+          exercises: [
+            { exerciseId: 'bench_press', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'incline_db', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'decline_bench', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'cable_fly', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'machine_fly', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Back',
+          exercises: [
+            { exerciseId: 'barbell_row', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'pullups', sets: 4, reps: 'max', weight: null },
+            { exerciseId: 'tbar_row', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Shoulders',
+          exercises: [
+            { exerciseId: 'ohp', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'arnold_press', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'lateral_raise', sets: 4, reps: '12-15', weight: null },
+            { exerciseId: 'rear_delt_fly', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Quads & Calves',
+          exercises: [
+            { exerciseId: 'squat', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'hack_squat', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'leg_extension', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'goblet_squat', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 4, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Hamstrings & Glutes',
+          exercises: [
+            { exerciseId: 'rdl', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'hip_thrust', sets: 4, reps: '10-12', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '12-15', weight: null },
+            { exerciseId: 'stiff_leg_deadlift', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Arms',
+          exercises: [
+            { exerciseId: 'barbell_curl', sets: 4, reps: '10', weight: null },
+            { exerciseId: 'close_grip_bench', sets: 4, reps: '8-10', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'skull_crusher', sets: 3, reps: '10-12', weight: null },
+            { exerciseId: 'concentration_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Core & Forearms',
+          exercises: [
+            { exerciseId: 'hanging_leg_raise', sets: 4, reps: '12', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'ab_rollout', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'wrist_curl', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'reverse_curl', sets: 3, reps: '12', weight: null }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'p_7_4',
+      name: 'Daily Grind',
+      goal: 'GET IN SHAPE',
+      type: 'Full Body',
+      tags: ['Beginner', 'Habit Building'],
+      description: 'Short daily workouts to build the gym habit. Light enough to recover from, frequent enough to see results fast.',
+      days: [
+        {
+          name: 'Push Focus',
+          exercises: [
+            { exerciseId: 'pushups', sets: 3, reps: 'max', weight: null },
+            { exerciseId: 'db_shoulder_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'lateral_raise', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'tricep_pushdown', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Pull Focus',
+          exercises: [
+            { exerciseId: 'lat_pulldown', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'cable_row', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'face_pull', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hammer_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Legs',
+          exercises: [
+            { exerciseId: 'goblet_squat', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'leg_press', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'leg_curl', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'standing_calf_raise', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Core',
+          exercises: [
+            { exerciseId: 'plank', sets: 3, reps: '45s', weight: null },
+            { exerciseId: 'cable_crunch', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'russian_twist', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'hanging_leg_raise', sets: 3, reps: '10', weight: null }
+          ]
+        },
+        {
+          name: 'Upper Compound',
+          exercises: [
+            { exerciseId: 'flat_db_press', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'barbell_row', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'ohp', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'barbell_curl', sets: 3, reps: '12', weight: null }
+          ]
+        },
+        {
+          name: 'Lower Compound',
+          exercises: [
+            { exerciseId: 'squat', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'rdl', sets: 3, reps: '10', weight: null },
+            { exerciseId: 'hip_thrust', sets: 3, reps: '12', weight: null },
+            { exerciseId: 'seated_calf_raise', sets: 3, reps: '15', weight: null }
+          ]
+        },
+        {
+          name: 'Light Recovery',
+          exercises: [
+            { exerciseId: 'glute_bridge', sets: 3, reps: '15', weight: null },
+            { exerciseId: 'plank', sets: 3, reps: '60s', weight: null },
+            { exerciseId: 'ab_rollout', sets: 3, reps: '8', weight: null }
+          ]
+        }
+      ]
+    }
+  ]
 }
 
-export const getExercise = (id) => exercises.find(e => e.id === id)
+// ─────────────────────────────────────────────────────────────────────────────
+// Helper
+// ─────────────────────────────────────────────────────────────────────────────
+
+export function getExercise(id) {
+  return exercises.find(e => e.id === id)
+}
+
+export function getProgramMuscles(program) {
+  const muscleMap = {}
+  program.days.forEach(day => {
+    day.exercises.forEach(ex => {
+      const exercise = getExercise(ex.exerciseId)
+      if (!exercise) return
+      const sets = typeof ex.sets === 'number' ? ex.sets : 3
+      muscleMap[exercise.muscle] = (muscleMap[exercise.muscle] || 0) + sets
+      exercise.secondary?.forEach(sec => {
+        muscleMap[sec] = (muscleMap[sec] || 0) + sets * 0.5
+      })
+    })
+  })
+  return Object.entries(muscleMap)
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, score]) => ({ name, score }))
+}
+
+export function getProgramImages(program, limit = 3) {
+  const seen = new Set()
+  const images = []
+  for (const day of program.days) {
+    for (const ex of day.exercises) {
+      const exercise = getExercise(ex.exerciseId)
+      if (exercise?.imageId && !seen.has(exercise.imageId)) {
+        seen.add(exercise.imageId)
+        images.push({ imageId: exercise.imageId, name: exercise.name, muscle: exercise.muscle })
+        if (images.length >= limit) return images
+      }
+    }
+  }
+  return images
+}
+
+// High-quality hero images for programs mapped to specific IDs
+const PROGRAM_HERO_IMAGES = {
+  p_3_1: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop', // Heavy Squat
+  p_3_2: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop', // Gym Atmosphere
+  p_3_3: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop', // Battle Ropes
+  p_3_4: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop', // Lean Athlete
+  p_3_5: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=800&auto=format&fit=crop', // Dumbbells
+  p_3_6: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop', // Heavy Lifting
+  p_3_7: 'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?q=80&w=800&auto=format&fit=crop', // Functional
+  p_3_8: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?q=80&w=800&auto=format&fit=crop', // Kettlebells
+  p_4_1: 'https://images.unsplash.com/photo-1581009146145-b5ef03a74e7f?q=80&w=800&auto=format&fit=crop', // Chest/Bodybuilder
+  p_4_2: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop', // Heavy Bench
+  p_4_3: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=800&auto=format&fit=crop', // Shoulders/Female
+  p_4_4: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop', // Massive Squat
+  p_4_5: 'https://images.unsplash.com/photo-1594737625785-a6badf333c5a?q=80&w=800&auto=format&fit=crop', // Pullups/Back
+  p_4_6: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?q=80&w=800&auto=format&fit=crop', // Dumbbell OHP
+  p_4_7: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop', // Beginner Friendly
+  p_4_8: 'https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?q=80&w=800&auto=format&fit=crop', // Incline Press
+  p_5_1: 'https://images.unsplash.com/photo-1581009146145-b5ef03a74e7f?q=80&w=800&auto=format&fit=crop', // Dumbbell Curls
+  p_5_2: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop', // Deadlift Form
+  p_5_3: 'https://images.unsplash.com/photo-1594737625785-a6badf333c5a?q=80&w=800&auto=format&fit=crop', // Cable Rows
+  p_6_1: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=800&auto=format&fit=crop', // Heavy DB Press
+  p_6_2: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop', // Vascular Arms
+  p_6_3: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop', // Power Deadlift
+  p_7_1: 'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?q=80&w=800&auto=format&fit=crop', // Functional Athlete
+  p_7_2: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop', // Plyometrics
+  p_7_3: 'https://images.unsplash.com/photo-1594737625785-a6badf333c5a?q=80&w=800&auto=format&fit=crop', // Barbell Rows
+  p_7_4: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop', // Planks/Core
+}
+
+export function getProgramHeroUrl(programId) {
+  return PROGRAM_HERO_IMAGES[programId] || `/programs/${programId}.jpg`
+}

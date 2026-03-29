@@ -1,506 +1,284 @@
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useSpring } from 'framer-motion'
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Search, Mic, Camera, ScanBarcode, Star, Plus, Utensils, X
+} from 'lucide-react'
 import { useStore } from '../hooks/useStore'
 import ProgressRing from '../components/ProgressRing'
-import { BarChart, Bar, XAxis, ResponsiveContainer, Tooltip } from 'recharts'
-import {
-  Camera, Mic, ScanBarcode, Star, Sunrise, Sun, Apple, CloudMoon,
-  Plus, X, Brain, UtensilsCrossed, Search, Sparkles, TrendingUp, Flame,
-} from 'lucide-react'
-import { staggerContainer, staggerItem, SPRING_SMOOTH } from '../lib/animations'
+import { staggerContainer, staggerItem } from '../lib/animations'
 
-function AnimNum({ value }) {
-  const spring = useSpring(0, { stiffness: 80, damping: 20 })
-  const [display, setDisplay] = useState(0)
-  useEffect(() => { spring.set(typeof value === 'number' ? value : 0) }, [value, spring])
-  useEffect(() => {
-    const unsub = spring.on('change', v => setDisplay(Math.round(v)))
-    return unsub
-  }, [spring])
-  return <>{display.toLocaleString()}</>
-}
+// Components
+import ScanModal from '../components/nutrition/ScanModal'
+import VoiceModal from '../components/nutrition/VoiceModal'
+import BarcodeModal from '../components/nutrition/BarcodeModal'
+import FavoritesSheet from '../components/nutrition/FavoritesSheet'
+import InsightsView from '../components/nutrition/InsightsView'
 
-const foodDatabase = [
-  { name: 'Grilled Chicken Breast (6oz)', cal: 280, protein: 52, carbs: 0, fat: 6, category: 'protein' },
-  { name: 'Salmon Fillet (6oz)', cal: 354, protein: 38, carbs: 0, fat: 22, category: 'protein' },
-  { name: 'Ground Turkey (6oz)', cal: 260, protein: 42, carbs: 0, fat: 10, category: 'protein' },
-  { name: 'Eggs (2 large)', cal: 144, protein: 12, carbs: 1, fat: 10, category: 'protein' },
-  { name: 'Greek Yogurt (1 cup)', cal: 130, protein: 22, carbs: 8, fat: 1, category: 'protein' },
-  { name: 'Whey Protein Shake', cal: 240, protein: 48, carbs: 6, fat: 3, category: 'protein' },
-  { name: 'Cottage Cheese (1 cup)', cal: 206, protein: 28, carbs: 8, fat: 9, category: 'protein' },
-  { name: 'Tuna Can (drained)', cal: 180, protein: 40, carbs: 0, fat: 2, category: 'protein' },
-  { name: 'Brown Rice (1 cup)', cal: 216, protein: 5, carbs: 45, fat: 2, category: 'carbs' },
-  { name: 'Sweet Potato (medium)', cal: 103, protein: 2, carbs: 24, fat: 0, category: 'carbs' },
-  { name: 'Oatmeal (1 cup)', cal: 307, protein: 11, carbs: 55, fat: 5, category: 'carbs' },
-  { name: 'Banana (medium)', cal: 105, protein: 1, carbs: 27, fat: 0, category: 'carbs' },
-  { name: 'White Rice (1 cup)', cal: 206, protein: 4, carbs: 45, fat: 0, category: 'carbs' },
-  { name: 'Whole Wheat Bread (2 slices)', cal: 160, protein: 8, carbs: 28, fat: 2, category: 'carbs' },
-  { name: 'Quinoa (1 cup cooked)', cal: 222, protein: 8, carbs: 39, fat: 4, category: 'carbs' },
-  { name: 'Pasta (1 cup cooked)', cal: 220, protein: 8, carbs: 43, fat: 1, category: 'carbs' },
-  { name: 'Avocado (half)', cal: 160, protein: 2, carbs: 9, fat: 15, category: 'fats' },
-  { name: 'Almonds (1oz)', cal: 164, protein: 6, carbs: 6, fat: 14, category: 'fats' },
-  { name: 'Peanut Butter (2 tbsp)', cal: 190, protein: 8, carbs: 6, fat: 16, category: 'fats' },
-  { name: 'Olive Oil (1 tbsp)', cal: 119, protein: 0, carbs: 0, fat: 14, category: 'fats' },
-  { name: 'Walnuts (1oz)', cal: 185, protein: 4, carbs: 4, fat: 18, category: 'fats' },
-  { name: 'Broccoli (1 cup)', cal: 55, protein: 4, carbs: 11, fat: 1, category: 'veggies' },
-  { name: 'Spinach (2 cups)', cal: 14, protein: 2, carbs: 2, fat: 0, category: 'veggies' },
-  { name: 'Mixed Salad', cal: 45, protein: 2, carbs: 8, fat: 1, category: 'veggies' },
-  { name: 'Protein Bar', cal: 230, protein: 20, carbs: 24, fat: 8, category: 'snacks' },
-  { name: 'Rice Cakes (2)', cal: 70, protein: 2, carbs: 14, fat: 0, category: 'snacks' },
-  { name: 'Trail Mix (1/4 cup)', cal: 175, protein: 5, carbs: 16, fat: 12, category: 'snacks' },
-  { name: 'Whole Milk (1 cup)', cal: 149, protein: 8, carbs: 12, fat: 8, category: 'drinks' },
-  { name: 'Orange Juice (1 cup)', cal: 110, protein: 2, carbs: 26, fat: 0, category: 'drinks' },
-  { name: 'Black Coffee', cal: 2, protein: 0, carbs: 0, fat: 0, category: 'drinks' },
-  { name: 'Grilled Chicken Bowl', cal: 620, protein: 52, carbs: 68, fat: 18, category: 'meals' },
-  { name: 'Salmon + Quinoa Bowl', cal: 580, protein: 48, carbs: 42, fat: 22, category: 'meals' },
-  { name: 'Turkey Meatballs + Sweet Potato', cal: 490, protein: 42, carbs: 48, fat: 14, category: 'meals' },
-  { name: 'Chicken Stir-fry w/ Rice', cal: 520, protein: 44, carbs: 58, fat: 10, category: 'meals' },
-]
-
-const weeklyData = [
-  { day: 'Mon', protein: 185, carbs: 290, fat: 72 },
-  { day: 'Tue', protein: 205, carbs: 310, fat: 78 },
-  { day: 'Wed', protein: 192, carbs: 275, fat: 68 },
-  { day: 'Thu', protein: 210, carbs: 330, fat: 82 },
-  { day: 'Fri', protein: 175, carbs: 260, fat: 65 },
-  { day: 'Sat', protein: 220, carbs: 340, fat: 88 },
-  { day: 'Sun', protein: 142, carbs: 198, fat: 52 },
-]
-
-const mealIcons = { Breakfast: Sunrise, Lunch: Sun, Snack: Apple, Dinner: CloudMoon }
-
-function MacroBar({ label, value, target, color }) {
-  const pct = Math.min((value / target) * 100, 100)
-  return (
-    <div>
-      <div className="flex justify-between items-baseline mb-1">
-        <span className="text-[11px] font-semibold text-vf-dim">{label}</span>
-        <span className="text-[10px] font-mono text-vf-text">
-          <span style={{ color }}>{value}g</span>
-          <span className="text-vf-muted"> / {target}g</span>
-        </span>
-      </div>
-      <div className="h-1.5 rounded-full bg-vf-elevated overflow-hidden">
-        <motion.div
-          className="h-full rounded-full"
-          style={{ background: color }}
-          initial={{ width: 0 }}
-          animate={{ width: `${pct}%` }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        />
-      </div>
-    </div>
-  )
-}
-
-function CustomTooltip({ active, payload, label }) {
-  if (!active || !payload?.length) return null
-  return (
-    <div className="glass-card p-2 text-[10px] border border-vf-border">
-      <div className="font-bold text-vf-text mb-1">{label}</div>
-      {payload.map((p, i) => (
-        <div key={i} className="flex items-center gap-1">
-          <div className="w-2 h-2 rounded-full" style={{ background: p.fill }} />
-          <span className="text-vf-dim">{p.name}: {p.value}g</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-const quickActions = [
-  { Icon: Camera, label: 'Scan Meal', color: 'text-vf-accent', bg: 'bg-vf-accent/10', border: 'border-vf-accent/15' },
-  { Icon: Mic, label: 'Voice Log', color: 'text-vf-purple', bg: 'bg-vf-purple/10', border: 'border-vf-purple/15' },
-  { Icon: ScanBarcode, label: 'Barcode', color: 'text-vf-blue', bg: 'bg-vf-blue/10', border: 'border-vf-blue/15' },
-  { Icon: Star, label: 'Favorites', color: 'text-vf-gold', bg: 'bg-vf-gold/10', border: 'border-vf-gold/15' },
+// ── Food Database ──
+const mockFoods = [
+  { name: 'Grilled Chicken Breast', cal: 165, p: 31, c: 0, f: 3.6 },
+  { name: 'Brown Rice (1 cup)', cal: 216, p: 5, c: 45, f: 1.8 },
+  { name: 'Avocado', cal: 234, p: 2.9, c: 12, f: 21 },
+  { name: 'Salmon Fillet', cal: 206, p: 20, c: 0, f: 13 },
+  { name: 'Sweet Potato', cal: 112, p: 2, c: 26, f: 0.1 },
+  { name: 'Eggs (2 large)', cal: 143, p: 13, c: 0.7, f: 9.5 },
+  { name: 'Oatmeal (1 cup)', cal: 103, p: 2.5, c: 27, f: 0.2 },
+  { name: 'Whey Protein Scoop', cal: 120, p: 24, c: 3, f: 1.5 },
+  { name: 'Greek Yogurt', cal: 130, p: 18, c: 8, f: 4 },
+  { name: 'Banana', cal: 105, p: 1.3, c: 27, f: 0.4 },
+  { name: 'Almonds (1 oz)', cal: 164, p: 6, c: 6, f: 14 },
+  { name: 'Turkey Breast (4 oz)', cal: 120, p: 28, c: 0, f: 1 },
 ]
 
 export default function NutritionScreen() {
-  const { user, today, meals, addMealItem, removeMealItem, addToast } = useStore()
+  const { user, today, meals, addMealItem, addToast, favorites, removeFavorite, setNutritionMode } = useStore()
   const [view, setView] = useState('diary')
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedMealId, setSelectedMealId] = useState(null)
+  const [addingToMeal, setAddingToMeal] = useState(null)
 
-  const filteredFoods = searchQuery.length >= 2
-    ? foodDatabase.filter(f => f.name.toLowerCase().includes(searchQuery.toLowerCase()))
-    : []
+  // Modal state
+  const [activeModal, setActiveModal] = useState(null) // 'scan' | 'voice' | 'barcode' | 'favorites' | null
 
-  const getNextMealId = () => {
-    const empty = meals.find(m => m.items.length === 0)
-    if (empty) return empty.id
-    return meals[meals.length - 1].id
-  }
+  const calRemaining = Math.max(0, user.calorieTarget - today.caloriesConsumed)
 
   const handleAddFood = (food) => {
-    const mealId = selectedMealId || getNextMealId()
-    const meal = meals.find(m => m.id === mealId)
-    addMealItem(mealId, { name: food.name, cal: food.cal, protein: food.protein, carbs: food.carbs, fat: food.fat })
-    addToast(`Added ${food.name} to ${meal?.name || 'meal'}`)
+    const mealId = addingToMeal || 4
+    addMealItem(mealId, {
+      name: food.name,
+      cal: food.cal,
+      protein: food.p,
+      carbs: food.c,
+      fat: food.f,
+    })
+    addToast(`Added ${food.name}`, 'success')
     setSearchQuery('')
-    setSelectedMealId(null)
+    setAddingToMeal(null)
   }
 
-  const handleRemoveItem = (mealId, itemIndex) => {
-    const meal = meals.find(m => m.id === mealId)
-    const item = meal?.items[itemIndex]
-    removeMealItem(mealId, itemIndex)
-    if (item) addToast(`Removed ${item.name}`, 'info')
-  }
+  const filteredFoods = searchQuery.length >= 2
+    ? mockFoods.filter(f => f.name.toLowerCase().includes(searchQuery.toLowerCase()))
+    : []
 
-  const calRemaining = user.calorieTarget - today.caloriesConsumed
-  const proteinRemaining = user.proteinTarget - today.proteinConsumed
+  const quickActions = [
+    { icon: Camera, label: 'Scan', color: 'text-vf-nutrition', bg: 'bg-vf-nutrition/10', modal: 'scan' },
+    { icon: Mic, label: 'Voice', color: 'text-vf-habits', bg: 'bg-vf-habits/10', modal: 'voice' },
+    { icon: ScanBarcode, label: 'Barcode', color: 'text-vf-social', bg: 'bg-vf-social/10', modal: 'barcode' },
+    { icon: Star, label: 'Favorites', color: 'text-vf-accent', bg: 'bg-vf-accent/10', modal: 'favorites' },
+  ]
 
   return (
-    <motion.div
-      className="space-y-4"
-      variants={staggerContainer}
-      initial="initial"
-      animate="animate"
-    >
-      <motion.div variants={staggerItem} className="flex items-center justify-between">
-        <h1 className="text-xl font-display font-black text-vf-text">Nutrition</h1>
-        <div className="flex gap-1.5">
-          {['diary', 'insights', 'suggestions'].map(v => (
-            <motion.button
-              key={v}
-              whileTap={{ scale: 0.92 }}
-              onClick={() => setView(v)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors ${
-                view === v ? 'bg-vf-accent text-vf-bg' : 'bg-vf-card border border-vf-border text-vf-dim'
-              }`}
-            >
-              {v}
-            </motion.button>
-          ))}
-        </div>
-      </motion.div>
+    <>
+      <motion.div className="space-y-4 pb-24" variants={staggerContainer} initial="hidden" animate="show">
 
-      <AnimatePresence mode="wait">
-        {view === 'diary' && (
-          <motion.div
-            key="diary"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="space-y-4"
-          >
-            {/* Calorie overview */}
-            <motion.div variants={staggerItem} className="glass-card-elevated p-5">
-              <div className="flex items-center gap-5">
-                <ProgressRing value={today.caloriesConsumed} max={user.calorieTarget} size={100} strokeWidth={7}>
-                  <div className="text-center">
-                    <div className="text-xl font-display font-black text-vf-text">
-                      <AnimNum value={calRemaining} />
+        {/* Header */}
+        <motion.div variants={staggerItem} className="flex items-center justify-between">
+          <h1 className="text-2xl font-display font-black text-vf-text">Nutrition</h1>
+          <div className="flex gap-1 p-1 rounded-2xl bg-vf-surface1/60 border border-white/[0.04]">
+            {['diary', 'insights'].map(v => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                  view === v
+                    ? 'bg-vf-nutrition/15 text-vf-nutrition border border-vf-nutrition/20'
+                    : 'text-vf-muted'
+                }`}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
+        <AnimatePresence mode="wait">
+          {view === 'diary' && (
+            <motion.div key="diary" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+
+              {/* Calorie + Macros Card */}
+              <motion.div variants={staggerItem} className="crystal-card p-5 overflow-hidden">
+                <div className="flex items-center gap-5">
+                  <ProgressRing
+                    value={today.caloriesConsumed}
+                    max={user.calorieTarget}
+                    size={90}
+                    strokeWidth={7}
+                    color="#81B29A"
+                    secondaryColor="#9DC5B2"
+                    bgColor="#292524"
+                  >
+                    <div className="text-center">
+                      <div className="text-lg font-display font-black text-vf-text">{calRemaining}</div>
+                      <div className="text-[7px] font-bold text-vf-muted tracking-widest uppercase">Left</div>
                     </div>
-                    <div className="text-[8px] font-bold text-vf-muted tracking-widest uppercase">LEFT</div>
+                  </ProgressRing>
+                  <div className="flex-1 space-y-3">
+                    {[
+                      { label: 'Protein', consumed: today.proteinConsumed, target: user.proteinTarget, color: '#E8B86D' },
+                      { label: 'Carbs', consumed: today.carbsConsumed, target: user.carbTarget, color: '#7EB8C9' },
+                      { label: 'Fat', consumed: today.fatConsumed, target: user.fatTarget, color: '#E07A5F' },
+                    ].map(macro => (
+                      <div key={macro.label}>
+                        <div className="flex justify-between text-[10px] font-bold mb-1">
+                          <span className="text-vf-dim">{macro.label}</span>
+                          <span className="text-vf-secondary font-mono">{macro.consumed}/{macro.target}g</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-vf-surface2 overflow-hidden">
+                          <motion.div
+                            className="h-full rounded-full"
+                            style={{ background: macro.color }}
+                            initial={{ width: 0 }}
+                            animate={{ width: `${Math.min((macro.consumed / macro.target) * 100, 100)}%` }}
+                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                          />
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                </ProgressRing>
-                <div className="flex-1 space-y-2.5">
-                  <div className="flex justify-between text-xs">
-                    <div className="text-center">
-                      <div className="text-vf-dim font-medium text-[10px]">Goal</div>
-                      <div className="font-display font-bold text-vf-text">{user.calorieTarget.toLocaleString()}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-vf-dim font-medium text-[10px]">Eaten</div>
-                      <div className="font-display font-bold text-vf-accent">{today.caloriesConsumed.toLocaleString()}</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-vf-dim font-medium text-[10px]">Left</div>
-                      <div className="font-display font-bold text-vf-blue">{Math.max(0, calRemaining)}</div>
-                    </div>
-                  </div>
-                  <MacroBar label="Protein" value={today.proteinConsumed} target={user.proteinTarget} color="#00E5A0" />
-                  <MacroBar label="Carbs" value={today.carbsConsumed} target={user.carbTarget} color="#3B82F6" />
-                  <MacroBar label="Fat" value={today.fatConsumed} target={user.fatTarget} color="#F59E0B" />
                 </div>
-              </div>
-            </motion.div>
+                <div className="flex justify-between items-center mt-4 pt-3 border-t border-white/[0.04]">
+                  <span className="text-[10px] text-vf-dim font-bold">Consumed: {today.caloriesConsumed} cal</span>
+                  <span className="text-[10px] text-vf-dim font-bold">Target: {user.calorieTarget} cal</span>
+                </div>
+              </motion.div>
 
-            {/* Quick actions */}
-            <motion.div variants={staggerItem} className="grid grid-cols-4 gap-2">
-              {quickActions.map((a, i) => (
-                <motion.button
-                  key={a.label}
-                  whileTap={{ scale: 0.9 }}
-                  className={`glass-card py-3 text-center border ${a.border}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05, ...SPRING_SMOOTH }}
-                  aria-label={a.label}
-                >
-                  <div className={`w-9 h-9 rounded-lg ${a.bg} flex items-center justify-center mx-auto mb-1`}>
-                    <a.Icon size={16} className={a.color} />
-                  </div>
-                  <div className="text-[9px] font-bold text-vf-dim uppercase">{a.label}</div>
-                </motion.button>
-              ))}
-            </motion.div>
-
-            {/* Meal selection */}
-            <AnimatePresence>
-              {selectedMealId && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="glass-card p-3 flex items-center justify-between border border-vf-accent/30 overflow-hidden"
-                >
-                  <span className="text-xs text-vf-accent font-semibold">
-                    Adding to: {meals.find(m => m.id === selectedMealId)?.name}
-                  </span>
-                  <motion.button whileTap={{ scale: 0.9 }} onClick={() => setSelectedMealId(null)} className="text-xs text-vf-muted">Cancel</motion.button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Search */}
-            <motion.div variants={staggerItem} className="glass-card p-3">
-              <div className="relative">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-vf-muted" />
-                <input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search food database (19M+ foods)..."
-                  className="w-full bg-vf-bg border border-vf-border rounded-xl pl-10 pr-4 py-3 text-sm text-vf-text placeholder-vf-muted focus:outline-none focus:border-vf-accent/50 transition-all"
-                  aria-label="Search food database"
-                />
-                {searchQuery && (
-                  <motion.button whileTap={{ scale: 0.85 }} onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-vf-muted">
-                    <X size={16} />
+              {/* Quick Actions */}
+              <motion.div variants={staggerItem} className="grid grid-cols-4 gap-2">
+                {quickActions.map((action, i) => (
+                  <motion.button
+                    key={i}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setActiveModal(action.modal)}
+                    className="crystal-card p-3 flex flex-col items-center gap-2"
+                  >
+                    <div className={`w-9 h-9 rounded-full ${action.bg} flex items-center justify-center`}>
+                      <action.icon size={16} className={action.color} />
+                    </div>
+                    <span className="text-[9px] font-bold text-vf-dim">{action.label}</span>
                   </motion.button>
-                )}
-              </div>
+                ))}
+              </motion.div>
+
+              {/* Search */}
+              <motion.div variants={staggerItem} className="crystal-card p-2">
+                <div className="flex items-center gap-2 px-2">
+                  <Search size={16} className="text-vf-dim" />
+                  <input
+                    type="text"
+                    placeholder="Search food..."
+                    className="flex-1 bg-transparent py-2 text-sm text-vf-text outline-none placeholder:text-vf-muted"
+                    value={searchQuery}
+                    onChange={e => setSearchQuery(e.target.value)}
+                  />
+                  {searchQuery && (
+                    <button onClick={() => setSearchQuery('')}>
+                      <X size={14} className="text-vf-dim" />
+                    </button>
+                  )}
+                </div>
+              </motion.div>
+
+              {/* Search Results */}
               <AnimatePresence>
                 {filteredFoods.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-2 space-y-1 max-h-60 overflow-y-auto"
-                  >
-                    {filteredFoods.map((f, i) => (
-                      <motion.button
-                        key={i}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.03 }}
-                        onClick={() => handleAddFood(f)}
-                        className="w-full flex justify-between items-center p-3 rounded-xl bg-vf-bg/50 hover:bg-vf-elevated transition-all text-left press-feedback"
-                      >
+                  <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="crystal-card p-2 space-y-1">
+                    {filteredFoods.map((food, i) => (
+                      <div key={i} className="flex items-center justify-between p-3 rounded-xl hover:bg-vf-surface2 transition-colors">
                         <div>
-                          <div className="text-sm font-medium text-vf-text">{f.name}</div>
-                          <div className="text-[10px] text-vf-muted">P: {f.protein}g · C: {f.carbs}g · F: {f.fat}g</div>
+                          <div className="text-sm font-bold text-vf-text">{food.name}</div>
+                          <div className="flex gap-3 mt-1">
+                            <span className="text-xs text-vf-nutrition font-bold">{food.cal} cal</span>
+                            <div className="flex gap-2 text-[10px] text-vf-dim">
+                              <span>P:{food.p}g</span>
+                              <span>C:{food.c}g</span>
+                              <span>F:{food.f}g</span>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono font-bold text-vf-accent">{f.cal}</span>
-                          <Plus size={14} className="text-vf-accent" />
-                        </div>
-                      </motion.button>
+                        <button onClick={() => handleAddFood(food)} className="w-8 h-8 rounded-full bg-vf-nutrition/15 text-vf-nutrition flex items-center justify-center">
+                          <Plus size={16} />
+                        </button>
+                      </div>
                     ))}
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
 
-            {/* Meals diary */}
-            <motion.div variants={staggerItem} className="glass-card overflow-hidden">
-              <div className="px-4 pt-4 pb-2 flex items-center justify-between">
-                <h3 className="text-sm font-display font-bold text-vf-text">Today's Meals</h3>
-                <span className="text-[10px] font-mono text-vf-accent font-bold">{today.caloriesConsumed} cal</span>
-              </div>
-              {meals.map((meal, mi) => {
-                const MealIcon = mealIcons[meal.name] || Sun
-                const mealCal = meal.items.reduce((s, i) => s + i.cal, 0)
-                return (
-                  <div key={meal.id} className="border-t border-vf-border/30">
-                    <motion.button
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => setSelectedMealId(meal.id)}
-                      className="w-full flex items-center justify-between px-4 py-3 text-left"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-vf-elevated/80 flex items-center justify-center">
-                          <MealIcon size={15} className="text-vf-dim" />
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-vf-text">{meal.name}</div>
-                          <div className="text-[10px] text-vf-muted">
-                            {meal.items.length > 0
-                              ? `${mealCal} cal · ${meal.items.length} item${meal.items.length > 1 ? 's' : ''}`
-                              : 'Tap to add food'}
+              {/* Meal Timeline */}
+              <motion.div variants={staggerItem} className="crystal-card p-4">
+                <div className="flex items-center gap-2 mb-4">
+                  <Utensils size={14} className="text-vf-nutrition" />
+                  <span className="text-xs font-bold text-vf-text">Today's Meals</span>
+                </div>
+                <div className="relative pl-4 border-l-2 border-dashed border-vf-surface3 space-y-4">
+                  {meals.map(meal => {
+                    const mealCals = meal.items.reduce((s, item) => s + (item.cal || 0), 0)
+                    return (
+                      <div key={meal.id} className="relative">
+                        <div className={`absolute -left-[21px] top-1 w-2.5 h-2.5 rounded-full border-2 border-vf-bg ${meal.items.length > 0 ? 'bg-vf-nutrition' : 'bg-vf-surface3'}`} />
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <div className="text-sm font-bold text-vf-text">{meal.name}</div>
+                            {meal.time && <div className="text-[10px] text-vf-muted mt-0.5">{meal.time}</div>}
                           </div>
+                          <span className="text-xs font-mono text-vf-dim">{mealCals > 0 ? `${mealCals} cal` : '-'}</span>
                         </div>
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-vf-accent/8 border border-vf-accent/20 flex items-center justify-center">
-                        <Plus size={14} className="text-vf-accent" />
-                      </div>
-                    </motion.button>
-                    {meal.items.length > 0 && (
-                      <div className="px-4 pb-3 space-y-1">
-                        {meal.items.map((item, idx) => (
-                          <div key={idx} className="flex justify-between items-center text-xs px-2 py-1.5 rounded-lg bg-vf-bg/40">
-                            <div>
-                              <span className="text-vf-dim">{item.name}</span>
-                              <span className="text-vf-muted ml-2 text-[10px]">P:{item.protein}g C:{item.carbs}g F:{item.fat}g</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-vf-muted font-mono">{item.cal}</span>
-                              <motion.button
-                                whileTap={{ scale: 0.8 }}
-                                onClick={() => handleRemoveItem(meal.id, idx)}
-                                className="w-5 h-5 rounded-full bg-vf-danger/10 text-vf-danger flex items-center justify-center"
-                                aria-label={`Remove ${item.name}`}
-                              >
-                                <X size={10} />
-                              </motion.button>
-                            </div>
+                        {meal.items.length > 0 ? (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {meal.items.map((item, i) => (
+                              <span key={i} className="px-2 py-0.5 rounded-md bg-vf-surface2 text-[10px] text-vf-dim border border-white/[0.04]">{item.name}</span>
+                            ))}
                           </div>
-                        ))}
+                        ) : (
+                          <button
+                            onClick={() => { setAddingToMeal(meal.id); setSearchQuery('') }}
+                            className="mt-2 text-xs font-bold text-vf-nutrition flex items-center gap-1"
+                          >
+                            <Plus size={12} /> Log {meal.name}
+                          </button>
+                        )}
                       </div>
-                    )}
-                  </div>
-                )
-              })}
+                    )
+                  })}
+                </div>
+              </motion.div>
             </motion.div>
+          )}
 
-            {/* Recent foods */}
-            <motion.div variants={staggerItem} className="glass-card p-4">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-display font-bold text-vf-text">Recent & Frequent</h3>
-                <Flame size={14} className="text-vf-warn" />
-              </div>
-              <div className="space-y-2">
-                {foodDatabase.slice(0, 6).map((f, i) => (
-                  <div key={i} className="flex justify-between items-center py-2 border-b border-vf-border/30 last:border-0">
-                    <div>
-                      <div className="text-sm text-vf-text">{f.name}</div>
-                      <div className="text-[10px] text-vf-muted">P: {f.protein}g · C: {f.carbs}g · F: {f.fat}g</div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-vf-dim">{f.cal}</span>
-                      <motion.button
-                        whileTap={{ scale: 0.8 }}
-                        onClick={() => handleAddFood(f)}
-                        className="w-7 h-7 rounded-full bg-vf-accent/10 border border-vf-accent/30 text-vf-accent flex items-center justify-center"
-                        aria-label={`Add ${f.name}`}
-                      >
-                        <Plus size={12} />
-                      </motion.button>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          {view === 'insights' && (
+            <motion.div key="insights" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+              <InsightsView today={today} user={user} meals={meals} setNutritionMode={setNutritionMode} />
             </motion.div>
-          </motion.div>
-        )}
+          )}
+        </AnimatePresence>
+      </motion.div>
 
-        {view === 'insights' && (
-          <motion.div
-            key="insights"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="space-y-4"
-          >
-            <motion.div variants={staggerItem} className="glass-card p-5">
-              <div className="flex items-center gap-2 mb-4">
-                <TrendingUp size={14} className="text-vf-accent" />
-                <h3 className="text-sm font-display font-bold text-vf-text">Weekly Macro Trend</h3>
-              </div>
-              <ResponsiveContainer width="100%" height={160}>
-                <BarChart data={weeklyData} barGap={1}>
-                  <XAxis dataKey="day" tick={{ fontSize: 9, fill: '#55556A' }} axisLine={false} tickLine={false} />
-                  <Tooltip content={<CustomTooltip />} cursor={false} />
-                  <Bar dataKey="protein" stackId="a" fill="#00E5A0" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="carbs" stackId="a" fill="#3B82F6" radius={[0, 0, 0, 0]} />
-                  <Bar dataKey="fat" stackId="a" fill="#F59E0B" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-              <div className="flex justify-center gap-4 mt-3">
-                <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-vf-accent" /><span className="text-[10px] text-vf-dim">Protein</span></div>
-                <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-vf-blue" /><span className="text-[10px] text-vf-dim">Carbs</span></div>
-                <div className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-vf-gold" /><span className="text-[10px] text-vf-dim">Fat</span></div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={staggerItem} className="glass-card p-4 border-l-2 border-l-vf-accent relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-vf-accent/[0.03] rounded-full -translate-y-1/2 translate-x-1/2" />
-              <div className="flex items-center gap-2 mb-2 relative">
-                <Sparkles size={14} className="text-vf-accent" />
-                <span className="text-xs font-bold text-vf-accent tracking-wider">AI NUTRITION INSIGHTS</span>
-              </div>
-              <div className="space-y-3 relative">
-                <p className="text-sm text-vf-dim leading-relaxed">
-                  You've hit your protein target {weeklyData.filter(d => d.protein >= 200).length} of the last 7 days — {weeklyData.filter(d => d.protein >= 200).length >= 5 ? 'great consistency!' : 'room to improve.'}
-                  {' '}Your carb timing around workouts could improve: try adding 30g fast carbs pre-workout for better energy.
-                </p>
-                <p className="text-sm text-vf-dim leading-relaxed">
-                  Average daily protein: {Math.round(weeklyData.reduce((s, d) => s + d.protein, 0) / 7)}g.
-                  {' '}Your fiber intake averaged 18g/day this week (target: 30g). Adding more vegetables at lunch would help without affecting your calorie budget.
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {view === 'suggestions' && (
-          <motion.div
-            key="suggestions"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="space-y-4"
-          >
-            <motion.div variants={staggerItem} className="glass-card p-4 border-l-2 border-l-vf-purple relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-vf-purple/[0.04] rounded-full -translate-y-1/2 translate-x-1/2" />
-              <div className="flex items-center gap-2 mb-2 relative">
-                <UtensilsCrossed size={14} className="text-vf-purple" />
-                <span className="text-xs font-bold text-vf-purple tracking-wider">PERSONALIZED SUGGESTIONS</span>
-              </div>
-              <p className="text-sm text-vf-dim relative">
-                You have {calRemaining} cal remaining and need ~{Math.max(0, proteinRemaining)}g protein. Here are meals to hit your targets:
-              </p>
-            </motion.div>
-
-            {[
-              { name: 'Grilled Salmon + Quinoa Bowl', cal: 580, p: 48, c: 42, f: 22 },
-              { name: 'Chicken Stir-fry w/ Rice', cal: 520, p: 44, c: 58, f: 10 },
-              { name: 'Turkey Meatballs + Sweet Potato', cal: 490, p: 42, c: 48, f: 14 },
-            ].map((meal, i) => {
-              const match = Math.min(100, Math.round((meal.p / Math.max(proteinRemaining, 1)) * 80 + (calRemaining > meal.cal ? 15 : 0)))
-              return (
-                <motion.div
-                  key={i}
-                  variants={staggerItem}
-                  className="glass-card p-4 card-hover"
-                >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <div className="text-sm font-display font-bold text-vf-text">{meal.name}</div>
-                      <div className="text-[11px] text-vf-muted mt-1">{meal.cal} cal · P: {meal.p}g · C: {meal.c}g · F: {meal.f}g</div>
-                    </div>
-                    <div className="px-2.5 py-1.5 rounded-lg bg-vf-accent/10 border border-vf-accent/20 text-center">
-                      <span className="text-sm font-bold text-vf-accent">{match}%</span>
-                      <div className="text-[8px] text-vf-accent/70">match</div>
-                    </div>
-                  </div>
-                  <motion.button
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => handleAddFood({ name: meal.name, cal: meal.cal, protein: meal.p, carbs: meal.c, fat: meal.f })}
-                    className="mt-3 w-full py-2.5 rounded-xl bg-vf-elevated border border-vf-border text-xs font-semibold text-vf-accent flex items-center justify-center gap-1.5"
-                  >
-                    <Plus size={14} />
-                    Add to Dinner
-                  </motion.button>
-                </motion.div>
-              )
-            })}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="h-24" />
-    </motion.div>
+      {/* Modals */}
+      <ScanModal
+        isOpen={activeModal === 'scan'}
+        onClose={() => setActiveModal(null)}
+        addMealItem={addMealItem}
+        addToast={addToast}
+      />
+      <VoiceModal
+        isOpen={activeModal === 'voice'}
+        onClose={() => setActiveModal(null)}
+        addMealItem={addMealItem}
+        addToast={addToast}
+      />
+      <BarcodeModal
+        isOpen={activeModal === 'barcode'}
+        onClose={() => setActiveModal(null)}
+        addMealItem={addMealItem}
+        addToast={addToast}
+      />
+      <FavoritesSheet
+        isOpen={activeModal === 'favorites'}
+        onClose={() => setActiveModal(null)}
+        favorites={favorites}
+        addMealItem={addMealItem}
+        removeFavorite={removeFavorite}
+        addToast={addToast}
+      />
+    </>
   )
 }
